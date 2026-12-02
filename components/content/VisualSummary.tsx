@@ -5,12 +5,14 @@ interface VisualSummaryProps {
   src: string;
   alt: string;
   label?: string;
+  credit?: { author: string; license: string; url: string };
 }
 
 export default function VisualSummary({
   src,
   alt,
   label = "Visual summary",
+  credit,
 }: VisualSummaryProps) {
   return (
     <figure className="paper-panel not-prose mt-5">
@@ -31,7 +33,17 @@ export default function VisualSummary({
         />
       </a>
       <figcaption className="flex items-center justify-between gap-4 border-t border-border px-4 py-3 text-sm text-muted-foreground sm:px-5">
-        <span>{label}</span>
+        {credit ? (
+          <span>
+            Photo:{" "}
+            <a href={credit.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+              {credit.author}
+            </a>{" "}
+            ({credit.license}, Wikimedia Commons)
+          </span>
+        ) : (
+          <span>{label}</span>
+        )}
         <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
           Open full size <ExternalLink className="size-4" strokeWidth={1.7} aria-hidden="true" />
         </span>
