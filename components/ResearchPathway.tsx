@@ -63,8 +63,8 @@ type Stage = {
 const stages: Stage[] = [
   {
     id: "design",
-    image: "/images/photos/writing-in-a-notebook-with-a-feather-pen-while-enjoying-coff-1920.jpg",
-    imageAlt: "Hands writing in a notebook at a desk",
+    image: "/images/photos/field-notes-of-a-park-scientist-1920.jpg",
+    imageAlt: "A field notebook and pencil lying in the grass",
     slotAlt: "Your own picture: a sampling plan, a field map or a lab notebook page",
     imagePosition: "object-[50%_50%]",
     label: "Design the project",
