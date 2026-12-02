@@ -26,7 +26,16 @@ export interface BlogPost {
   readingTime: string;
   image?: string;
   visualSummary?: string;
+  imageAlt?: string;
+  imageCredit?: ImageCredit;
   content: string;
+}
+
+/** Who made a post's photo and under which licence; shown under the picture. */
+export interface ImageCredit {
+  author: string;
+  license: string;
+  url: string;
 }
 
 export interface BlogPostMeta {
@@ -39,6 +48,8 @@ export interface BlogPostMeta {
   readingTime: string;
   image?: string;
   visualSummary?: string;
+  imageAlt?: string;
+  imageCredit?: ImageCredit;
 }
 
 export function getAllPosts(): BlogPostMeta[] {
@@ -73,6 +84,8 @@ export function getAllPosts(): BlogPostMeta[] {
         readingTime: stats.text,
         image: data.image || visualSummary,
         visualSummary,
+        imageAlt: data.imageAlt,
+        imageCredit: data.imageCredit,
       };
     })
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
@@ -112,6 +125,8 @@ export function getPostBySlug(slug: string): BlogPost | null {
     readingTime: stats.text,
     image: data.image || visualSummary,
     visualSummary,
+    imageAlt: data.imageAlt,
+    imageCredit: data.imageCredit,
     content: visualSummary === bodyImage ? removeFirstMarkdownImage(content) : content,
   };
 }

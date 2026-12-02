@@ -22,7 +22,7 @@ export default function GalleryPage() {
       title: post.title,
       category: "Research illustrations",
       src: post.visualSummary!,
-      alt: `Illustrated presentation for ${post.title}`,
+      alt: post.imageAlt || `Illustrated presentation for ${post.title}`,
       sourceHref: `/blog/${post.slug}`,
       sourceLabel: "Read the blog",
     }));

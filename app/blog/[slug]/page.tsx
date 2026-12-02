@@ -193,7 +193,9 @@ export default async function BlogPostPage({ params }: Props) {
           {post.visualSummary && (
             <VisualSummary
               src={post.visualSummary}
-              alt={`Illustrated visual summary of ${post.title}`}
+              alt={post.imageAlt || `Illustrated visual summary of ${post.title}`}
+              label={post.imageCredit ? "Photo" : undefined}
+              credit={post.imageCredit}
             />
           )}
         </header>
