@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-type GalleryCategory = "All" | "Research illustrations" | "Data stories" | "Methods";
+type GalleryCategory = "All" | "Blog photos" | "Data stories" | "Methods";
 
 export type GalleryItem = {
   id: string;
@@ -16,7 +16,7 @@ export type GalleryItem = {
   sourceLabel: string;
 };
 
-const categories: GalleryCategory[] = ["All", "Research illustrations", "Data stories", "Methods"];
+const categories: GalleryCategory[] = ["All", "Blog photos", "Data stories", "Methods"];
 
 const supportingGalleryItems: GalleryItem[] = [
   {
@@ -86,7 +86,7 @@ const supportingGalleryItems: GalleryItem[] = [
 
 // One family per collection: field notes field, public data data, methods decision.
 const categoryTags: Record<Exclude<GalleryCategory, "All">, string> = {
-  "Research illustrations": "border-field/20 bg-field-wash text-field",
+  "Blog photos": "border-field/20 bg-field-wash text-field",
   "Data stories": "border-data/20 bg-data-wash text-data",
   Methods: "border-decision/20 bg-decision-wash text-decision",
 };

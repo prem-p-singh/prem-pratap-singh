@@ -8,7 +8,7 @@ import { getAllMethodPosts } from "@/lib/methods";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "A visual collection of research illustrations, data stories, and methods from plant pathology and grapevine virology.",
+  description: "A visual collection of blog photos, data stories, and methods from plant pathology and grapevine virology.",
   alternates: {
     canonical: "/gallery",
   },
@@ -20,9 +20,9 @@ export default function GalleryPage() {
     .map((post) => ({
       id: `blog-${post.slug}`,
       title: post.title,
-      category: "Research illustrations",
+      category: "Blog photos",
       src: post.visualSummary!,
-      alt: post.imageAlt || `Illustrated presentation for ${post.title}`,
+      alt: post.imageAlt || `Photo for the note: ${post.title}`,
       sourceHref: `/blog/${post.slug}`,
       sourceLabel: "Read the blog",
     }));
