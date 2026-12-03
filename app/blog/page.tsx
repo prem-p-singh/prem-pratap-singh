@@ -8,14 +8,14 @@ import { getAllPosts } from "@/lib/mdx";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Visual field notes on plant disease, grapevine virology, molecular signals, and multi-omics.",
+  description: "Field notes on plant disease, grapevine virology, molecular signals, and multi-omics.",
   alternates: { canonical: "/blog" },
   openGraph: {
     type: "website",
     url: "/blog",
     siteName: "Prem Pratap Singh",
     title: "Research Blog | Prem Pratap Singh",
-    description: "Visual field notes on plant disease, grapevine virology, molecular signals, and multi-omics.",
+    description: "Field notes on plant disease, grapevine virology, molecular signals, and multi-omics.",
     images: [
       {
         url: "/opengraph-image",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Research Blog | Prem Pratap Singh",
-    description: "Visual field notes on plant disease, grapevine virology, molecular signals, and multi-omics.",
+    description: "Field notes on plant disease, grapevine virology, molecular signals, and multi-omics.",
     images: ["/opengraph-image"],
   },
 };
@@ -62,10 +62,10 @@ export default function BlogPage() {
         <header className="room-green room-bleed mb-10 grid gap-x-12 gap-y-8 pb-8 pt-10 sm:pt-12 lg:grid-cols-12 lg:items-center lg:pt-14">
           <div className="lg:col-span-7">
             <h1 className="mt-3 text-4xl leading-tight text-foreground sm:text-5xl lg:text-6xl">
-              See the idea before reading the details
+              Field notes on plants and their pathogens
             </h1>
             <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-muted-foreground">
-              Visual field notes on plants, pathogens, measurements, and models.
+              Short research notes on what new papers mean for crops, measurements, and models.
             </p>
           </div>
 
@@ -79,7 +79,7 @@ export default function BlogPage() {
                 <span className="relative block aspect-video overflow-hidden">
                   <Image
                     src={(pictured.visualSummary || pictured.image)!}
-                    alt={`Visual summary of the note: ${pictured.title}`}
+                    alt={pictured.imageAlt || `Photo for the note: ${pictured.title}`}
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 600px"

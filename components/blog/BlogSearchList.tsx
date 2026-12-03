@@ -119,7 +119,7 @@ export default function BlogSearchList({ posts }: BlogSearchListProps) {
         <div className="paper-panel flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           {/* The base h3 rule is unlayered, so the sans needs the important flag to win. */}
           <h3 className="font-sans! text-base font-medium text-foreground">
-            Visual index{" "}
+            All notes{" "}
             <span className="font-normal tabular-nums text-muted-foreground">{filtered.length}</span>
           </h3>
           <input
