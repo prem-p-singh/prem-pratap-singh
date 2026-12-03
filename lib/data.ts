@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import readingTime from "reading-time";
+import type { ImageCredit } from "./mdx";
 
 const dataDirectory = path.join(process.cwd(), "content/data");
 
@@ -26,6 +27,8 @@ export interface DataPost {
   readingTime: string;
   image?: string;
   visualSummary?: string;
+  imageAlt?: string;
+  imageCredit?: ImageCredit;
   dataset?: string;
   source?: string;
   sourceUrl?: string;
@@ -60,6 +63,8 @@ function toMeta(slug: string, raw: string): DataPost {
     readingTime: readingTime(content).text,
     image: visualSummary || data.image || extractCoverImage(content),
     visualSummary,
+    imageAlt: data.imageAlt,
+    imageCredit: data.imageCredit,
     dataset: data.dataset,
     source: data.source,
     sourceUrl: data.sourceUrl,

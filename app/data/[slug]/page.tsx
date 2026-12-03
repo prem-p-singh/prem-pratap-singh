@@ -153,8 +153,9 @@ export default async function DataReportPage({ params }: Props) {
           {post.visualSummary && (
             <VisualSummary
               src={post.visualSummary}
-              alt={`Illustrated visual summary of ${post.title}`}
-              label="Report at a glance"
+              alt={post.imageAlt || `Illustrated visual summary of ${post.title}`}
+              label={post.imageCredit ? "Photo" : "Report at a glance"}
+              credit={post.imageCredit}
             />
           )}
         </header>

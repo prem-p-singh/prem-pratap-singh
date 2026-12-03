@@ -43,7 +43,7 @@ export default function DataPage() {
                         fill
                         priority={index === 0}
                         sizes="(max-width: 1024px) 100vw, 440px"
-                        className="object-contain"
+                        className={post.imageCredit ? "object-cover" : "object-contain"}
                       />
                     </div>
                   )}
