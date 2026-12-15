@@ -8,6 +8,8 @@ export const primaryNavigation = [
 ];
 
 export const exploreNavigation = [
+  { name: "PhD research", detail: "Plant oils against a toxin-making mould", link: "/research" },
+  { name: "Postdoc research", detail: "A grapevine virus and the heat", link: "/research/postdoc" },
   { name: "Projects", detail: "Selected research cases", link: "/#projects" },
   { name: "Software", detail: "Open-source tools on GitHub", link: "/#software" },
   { name: "Skills", detail: "Capability index", link: "/#skills" },
