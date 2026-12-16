@@ -233,9 +233,9 @@ const phd: Part = {
     ],
     chapters: phdChapters,
     photo: {
-      src: "/images/photos/csiro-scienceimage-11401-csiro-researcher-with-pipette-1280.jpg",
-      alt: "A gloved hand holding a pipette in a dim laboratory",
-      position: "object-cover object-[50%_35%]",
+      src: "/images/photos/lisa-hobbs-herbs-seeds-tea-unsplash-1920.jpg",
+      alt: "Herbs, seeds and a glass cup of herbal tea on a wooden table",
+      position: "object-cover object-[50%_50%]",
     },
   };
 
