@@ -59,6 +59,41 @@
   border-width: 0 30px 38px 42px;
 }
 
+/* Smaller things get less ice. The 44px outlined pills (email, GitHub, LinkedIn, Scholar) carry a
+   thinner layer, and the small square chips (mentors, filters) only a little, mostly in one corner. */
+:global(body):has(.sky) :global(a.paper-control),
+:global(body):has(.sky) :global(:is(a, button).rounded-none.border) {
+  position: relative;
+  isolation: isolate;
+}
+
+:global(body):has(.sky) :global(a.paper-control)::before,
+:global(body):has(.sky) :global(:is(a, button).rounded-none.border)::before {
+  content: "";
+  position: absolute;
+  inset: 0 -6px -6px;
+  z-index: -1;
+  border: 0 solid transparent;
+  border-width: 0 33px 41px 46px;
+  border-image: url("/images/winter/pill-ice.webp") 0 99 123 138 round;
+  pointer-events: none;
+}
+
+:global(body):has(.sky) :global(:is(a, button).rounded-none.border)::before {
+  border-width: 0 16px 22px 24px;
+  border-image: url("/images/winter/chip-ice.webp") 0 48 66 72 round;
+}
+
+/* Text links only turn their underline to ice, so paragraphs stay easy to read. */
+:global(body):has(.sky) :global(main a.underline) {
+  text-decoration-color: #a9d3ea;
+  text-decoration-thickness: 2px;
+}
+
+:global(body):has(.sky) :global(.band-cream a.underline) {
+  text-decoration-color: #4f8fb3;
+}
+
 .stop {
   position: fixed;
   bottom: max(1rem, env(safe-area-inset-bottom));
