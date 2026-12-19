@@ -2,7 +2,11 @@ export const personal = {
   name: "Prem Pratap Singh",
   title: "Research Fellow, Infinity Fellowship",
   subtitle: "Molecular Diagnostics & Multi-Omics Scientist · Ag-Bio R&D · Genomics Tools",
-  heroRole: "Plant Scientist · Data Scientist · Molecular Diagnostics",
+  heroRoles: [
+    { name: "Plant Scientist", detail: "Crop disease, starting in the field" },
+    { name: "Data Scientist", detail: "Machine learning and pipelines in R and Python" },
+    { name: "Molecular Diagnostics", detail: "Digital PCR and RT-qPCR assays" },
+  ],
   heroStatement: "Translating noisy ag-bio data into actionable R&D insights.",
   heroBio:
     "I study crop disease from the field sample to the final model. My work brings molecular diagnostics, multi-omics, and reproducible data analysis together to find signals that can improve crop decisions.",

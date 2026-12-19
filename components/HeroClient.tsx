@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ComponentType, SVGProps } from "react";
 import { Mail } from "lucide-react";
 import { GitHubMark, LinkedInMark, ScholarMark } from "@/components/icons/BrandIcons";
+import { CropBiologyIcon, DataScienceIcon, DiagnosticsIcon } from "@/components/icons/PortfolioIcons";
 import { education, workExperience } from "@/profile/experience";
 import { personal } from "@/profile/personal";
 import { bookChapters, publications } from "@/profile/publications";
@@ -59,8 +60,8 @@ const links: Array<{ label: string; href: string; icon: ComponentType<SVGProps<S
   { label: "Google Scholar", href: personal.social.googleScholar, icon: ScholarMark },
 ];
 
-// The role line is stored joined with dots; the page sets one role to a cell.
-const roles = personal.heroRole.split(" · ");
+// One icon for each of personal.heroRoles, in the same order.
+const roleIcons = [CropBiologyIcon, DataScienceIcon, DiagnosticsIcon];
 
 // The bio's first sentence heads the profile; the rest is its paragraph.
 const bioBreak = personal.heroBio.indexOf(". ") + 1;
@@ -122,13 +123,20 @@ export default function HeroClient() {
                 className="object-cover"
               />
             </div>
-            <figcaption className="mt-4 text-xs font-medium text-muted">
-              <ul className="flex flex-wrap divide-x divide-rule">
-                {roles.map((role) => (
-                  <li key={role} className="px-4 first:pl-0 last:pr-0">
-                    {role}
-                  </li>
-                ))}
+            <figcaption>
+              <ul>
+                {personal.heroRoles.map(({ name, detail }, i) => {
+                  const Icon = roleIcons[i];
+                  return (
+                    <li key={name} className="flex items-center gap-5 border-b border-rule py-5">
+                      <Icon size={40} className="shrink-0 text-accent" />
+                      <div>
+                        <p className="font-display text-2xl leading-tight text-ink">{name}</p>
+                        <p className="mt-1 text-sm text-ink-2">{detail}</p>
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             </figcaption>
           </figure>
