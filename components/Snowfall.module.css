@@ -1,0 +1,95 @@
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 200; /* over the page, under the navigation (300) */
+  overflow: hidden;
+  pointer-events: none;
+  color: #fff;
+}
+
+.flake {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  opacity: var(--opacity);
+  animation: fall var(--fall) linear var(--delay) infinite;
+}
+
+.dot {
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Ice crystals growing in from both sides. They stay near the page margins, clear of the text. */
+.frostLeft,
+.frostRight {
+  position: absolute;
+  inset-block: 0;
+  width: calc(var(--gutter) * 2.6);
+  background: url("/images/winter/frost.webp") 0 0 / 100% 100% no-repeat;
+  opacity: 0.85;
+}
+
+.frostLeft { left: 0; }
+.frostRight { right: 0; transform: scaleX(-1); }
+
+/* Frost on both ends of every main button, behind the label. Gone when the look is switched off. */
+:global(body):has(.sky) :is(:global(.btn-primary), :global(.btn-outline), :global(header a.bg-accent)) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+:global(body):has(.sky) :is(:global(.btn-primary), :global(.btn-outline), :global(header a.bg-accent))::before,
+:global(body):has(.sky) :is(:global(.btn-primary), :global(.btn-outline), :global(header a.bg-accent))::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  z-index: -1;
+  width: 1.5rem; /* the button's own side padding, so the label stays clear */
+  background: url("/images/winter/frost.webp") left bottom / 5rem auto no-repeat;
+  mask-image: linear-gradient(to right, #000 25%, transparent);
+  pointer-events: none;
+}
+
+:global(body):has(.sky) :is(:global(.btn-primary), :global(.btn-outline), :global(header a.bg-accent))::after {
+  right: 0;
+  left: auto;
+  transform: scaleX(-1);
+}
+
+.stop {
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  right: 1rem;
+  z-index: 201;
+}
+
+@keyframes fall {
+  from { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+  50% { transform: translate3d(var(--drift), 50vh, 0) rotate(90deg); }
+  to { transform: translate3d(0, 105vh, 0) rotate(180deg); }
+}
+
+/* Half as many flakes on a phone. */
+@media (max-width: 40rem) {
+  .flake:nth-child(even) { display: none; }
+  /* Keep the crystals' own proportions on a tall, narrow screen and fade out before the text. */
+  .frostLeft, .frostRight {
+    width: 2.5rem;
+    background-size: auto 100%;
+    mask-image: linear-gradient(to right, #000 20%, transparent);
+  }
+}
+
+/* Still frost is fine without motion; only the falling flakes go. */
+@media (prefers-reduced-motion: reduce) {
+  .flake { display: none; }
+}
+
+@media print {
+  .sky, .stop { display: none; }
+}
