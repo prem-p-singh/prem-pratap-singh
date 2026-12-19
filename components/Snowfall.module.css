@@ -35,30 +35,28 @@
 .frostLeft { left: 0; }
 .frostRight { right: 0; transform: scaleX(-1); }
 
-/* Frost on both ends of every main button, behind the label. Gone when the look is switched off. */
+/* Ice built up on the lower left of every main button, behind the label. The picture is cut into
+   a left corner, a middle that repeats and a right corner, and hangs 6px below the edge. */
 :global(body):has(.sky) :is(:global(.btn-primary), :global(.btn-outline), :global(header a.bg-accent)) {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
 }
 
-:global(body):has(.sky) :is(:global(.btn-primary), :global(.btn-outline), :global(header a.bg-accent))::before,
-:global(body):has(.sky) :is(:global(.btn-primary), :global(.btn-outline), :global(header a.bg-accent))::after {
+:global(body):has(.sky) :is(:global(.btn-primary), :global(.btn-outline), :global(header a.bg-accent))::before {
   content: "";
   position: absolute;
-  inset-block: 0;
-  left: 0;
+  inset: 0 -7px -7px;
   z-index: -1;
-  width: 1.5rem; /* the button's own side padding, so the label stays clear */
-  background: url("/images/winter/frost.webp") left bottom / 5rem auto no-repeat;
-  mask-image: linear-gradient(to right, #000 25%, transparent);
+  border: 0 solid transparent;
+  border-width: 0 36px 46px 50px;
+  border-image: url("/images/winter/button-ice.webp") 0 108 138 150 round;
   pointer-events: none;
 }
 
-:global(body):has(.sky) :is(:global(.btn-primary), :global(.btn-outline), :global(header a.bg-accent))::after {
-  right: 0;
-  left: auto;
-  transform: scaleX(-1);
+/* The navigation button is 40px tall, not 48px, so its ice is drawn at the same ratio. */
+:global(body):has(.sky) :global(header a.bg-accent)::before {
+  inset: 0 -5px -5px;
+  border-width: 0 30px 38px 42px;
 }
 
 .stop {
