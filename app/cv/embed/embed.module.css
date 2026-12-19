@@ -1,0 +1,29 @@
+/* The bare form, shown in a window on premsingh.org and in that site's colours. */
+.embed {
+  --color-paper: #10151a;
+  --color-paper-2: #080b0e;
+  --color-paper-3: #080b0e;
+  --color-ink: #f4f1ea;
+  --color-ink-2: #cfd3d2;
+  --color-muted: #a9b1b3;
+  --color-rule: #5c666d;
+  --color-accent: #5b93c7;
+  --color-accent-2: #7aabd8;
+  --color-accent-ink: #080b0e;
+  --muted-foreground: var(--color-ink-2);
+  --foreground: var(--color-ink);
+  min-height: 100vh;
+  padding: 1.5rem;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Hide this site's own header, footer and winter look; the host page has its own. */
+:global(body):has(.embed) > :not(main) {
+  display: none;
+}
+
+/* The button ice belongs to this site's winter look only. */
+.embed :global(.btn-primary)::before {
+  content: none !important;
+}
