@@ -164,7 +164,7 @@ export default function CvDownloadForm() {
 
       <p className="mt-2 text-sm text-muted-foreground">
         Your details are emailed to me and are not added to the newsletter.{" "}
-        <Link href="/privacy" className="underline underline-offset-4">
+        <Link href="/privacy" target="_blank" className="underline underline-offset-4">
           Privacy notice
         </Link>
       </p>

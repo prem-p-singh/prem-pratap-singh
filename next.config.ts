@@ -43,6 +43,17 @@ const securityHeaders = [
   },
 ];
 
+// The CV form is shown in a window on premsingh.org. Only that site may frame it, and only this page.
+const embedHeaders = securityHeaders
+  .filter(({ key }) => key !== "X-Frame-Options")
+  .map(({ key, value }) => ({
+    key,
+    value: value.replace(
+      "frame-ancestors 'none'",
+      "frame-ancestors https://premsingh.org https://www.premsingh.org"
+    ),
+  }));
+
 const nextConfig: NextConfig = {
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   async redirects() {
@@ -56,8 +67,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/(.*)",
+        source: "/((?!cv/embed$).*)",
         headers: securityHeaders,
+      },
+      {
+        source: "/cv/embed",
+        headers: embedHeaders,
       },
     ];
   },
