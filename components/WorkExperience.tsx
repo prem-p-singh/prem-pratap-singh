@@ -220,9 +220,7 @@ export default function WorkExperience() {
             </ul>
 
             <Link
-              href="/Prem_Pratap_Singh_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/cv"
               className="mt-6 inline-block text-sm font-medium text-field-strong underline underline-offset-4"
             >
               Full career details

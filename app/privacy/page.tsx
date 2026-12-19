@@ -29,6 +29,11 @@ export default function PrivacyPage() {
               If you subscribe, your email address is sent to Buttondown and used only to deliver occasional research notes. Buttondown processes that address under its own privacy terms. You can unsubscribe from any newsletter email.
             </p>
 
+            <h2>CV download</h2>
+            <p>
+              To download the CV you give an email address or a phone number. Cloudflare Turnstile checks that you are a person, which involves your IP address. Your details are then sent to me by email through Buttondown, so I know who has the CV and can follow up. They are not added to the newsletter or shared with anyone else. To have them deleted, use the contact section on the homepage.
+            </p>
+
             <h2>Contact</h2>
             <p>
               Selecting an email link opens your own email service. Any message you send is handled by the email providers involved in that conversation.
@@ -57,7 +62,7 @@ export default function PrivacyPage() {
             Contact Prem Pratap Singh
           </Link>
           <p className="mt-6 border-t border-border pt-4 text-xs tabular-nums text-muted-foreground">
-            Last updated September 18, 2026.
+            Last updated December 18, 2026.
           </p>
         </div>
       </div>

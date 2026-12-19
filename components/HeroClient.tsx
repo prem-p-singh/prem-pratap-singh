@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ComponentType, SVGProps } from "react";
 import { Mail } from "lucide-react";
 import { GitHubMark, LinkedInMark, ScholarMark } from "@/components/icons/BrandIcons";
@@ -101,14 +102,9 @@ export default function HeroClient() {
             <a href="#capabilities" className="btn-primary">
               Explore research
             </a>
-            <a
-              href="/Prem_Pratap_Singh_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-outline bg-paper"
-            >
+            <Link href="/cv" className="btn-outline bg-paper">
               CV
-            </a>
+            </Link>
           </div>
         </div>
       </section>

@@ -121,9 +121,9 @@ export default function FloatingNavWrapper() {
                 )}
               </div>
 
-              <a href="/Prem_Pratap_Singh_Resume.pdf" target="_blank" rel="noopener noreferrer" className={linkClass}>
+              <Link href="/cv" className={linkClass}>
                 CV
-              </a>
+              </Link>
               <Link
                 href="/#contact"
                 className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-accent px-5 text-sm font-bold text-accent-ink no-underline hover:bg-accent-2"
@@ -179,15 +179,9 @@ export default function FloatingNavWrapper() {
                 <span className="text-xs text-muted">{item.detail}</span>
               </Link>
             ))}
-            <a
-              href="/Prem_Pratap_Singh_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={closeMobileMenu}
-              className={mobileRowClass}
-            >
-              Open CV
-            </a>
+            <Link href="/cv" onClick={closeMobileMenu} className={mobileRowClass}>
+              Download CV
+            </Link>
             <Link href="/#contact" onClick={closeMobileMenu} className={mobileRowClass}>
               Let&apos;s talk
             </Link>
