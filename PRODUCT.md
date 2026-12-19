@@ -34,7 +34,7 @@ because the same person carries the question from the plant to the result.
 ## Operating Context
 
 - Visitors usually come with a specific role in mind and limited time.
-- The resume is offered as a PDF at `public/Prem_Pratap_Singh_Resume.pdf`.
+- The resume is a PDF in private Vercel Blob storage (`Prem_Pratap_Singh_Resume.pdf`). Visitors get it from `/cv` after leaving an email address or a phone number. Do not put it back in `public/`.
 - Blog drafts are generated once a month, reviewed by the owner by email, and
   published by hand through a GitHub Action.
 - Analyses live in `data-interpretations/`. Python fetches and computes, R draws

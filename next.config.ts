@@ -46,8 +46,12 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   async redirects() {
-    // The CV used to live at /cv.pdf; keep old links (LinkedIn, search results) working.
-    return [{ source: "/cv.pdf", destination: "/Prem_Pratap_Singh_Resume.pdf", permanent: true }];
+    // The CV used to be a public PDF; old links (LinkedIn, search results) now open the form.
+    return ["/cv.pdf", "/Prem_Pratap_Singh_Resume.pdf"].map((source) => ({
+      source,
+      destination: "/cv",
+      permanent: true,
+    }));
   },
   async headers() {
     return [
