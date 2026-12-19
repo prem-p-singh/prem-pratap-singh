@@ -6,6 +6,7 @@ import { IBM_Plex_Mono, Manrope, Prata } from "next/font/google";
 import "./site.css";
 import FloatingNavWrapper from "@/components/FloatingNavWrapper";
 import Footer from "@/components/Footer";
+import CvDialog from "@/components/CvDialog";
 import Snowfall from "@/components/Snowfall";
 import MicrosoftClarity from "@/components/analytics/MicrosoftClarity";
 
@@ -209,6 +210,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <CvDialog />
         <Snowfall />
         <MicrosoftClarity />
       </body>
