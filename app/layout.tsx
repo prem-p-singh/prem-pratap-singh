@@ -6,6 +6,7 @@ import { IBM_Plex_Mono, Manrope, Prata } from "next/font/google";
 import "./site.css";
 import FloatingNavWrapper from "@/components/FloatingNavWrapper";
 import Footer from "@/components/Footer";
+import Snowfall from "@/components/Snowfall";
 import MicrosoftClarity from "@/components/analytics/MicrosoftClarity";
 
 // Hedgerow's faces. Prata ships one weight; Manrope carries body, labels and
@@ -208,6 +209,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <Snowfall />
         <MicrosoftClarity />
       </body>
     </html>
