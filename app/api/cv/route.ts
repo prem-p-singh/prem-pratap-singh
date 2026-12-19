@@ -55,7 +55,11 @@ async function emailOwner(email: string, phone: string, apiKey: string) {
       ...(body ? { body: JSON.stringify(body) } : {}),
       cache: "no-store",
     });
-    if (!response.ok) throw new Error(`Buttondown ${method} returned ${response.status}.`);
+    if (!response.ok) {
+      const step = path.endsWith("/send-draft") ? "send-draft" : method === "POST" ? "create" : "delete";
+      const reason = (await response.text()).slice(0, 300);
+      throw new Error(`Buttondown ${step} returned ${response.status}: ${reason}`);
+    }
     return response;
   };
 
