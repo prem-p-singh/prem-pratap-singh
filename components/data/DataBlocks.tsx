@@ -16,13 +16,13 @@ export function KeyStats({
 }) {
   if (!stats.length) return null;
   return (
-    <div className="not-prose mb-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div className="not-prose mb-10 grid gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4">
       {stats.map((s) => (
         <div
           key={s.label}
-          className={`flex flex-col rounded-none px-4 py-4 ${statTone[tone].tile}`}
+          className={`flex flex-col rounded-none px-3 py-4 sm:px-4 ${statTone[tone].tile}`}
         >
-          <span className={`text-2xl font-medium leading-none tabular-nums sm:text-3xl ${statTone[tone].value}`}>
+          <span className={`text-xl font-medium leading-none tabular-nums sm:text-3xl ${statTone[tone].value}`}>
             {s.value}
           </span>
           <span className="mt-2 text-sm font-medium leading-snug text-foreground">
