@@ -26,10 +26,9 @@
 .frostLeft,
 .frostRight {
   position: absolute;
-  inset-block: 0;
+  inset-block: var(--nav-height) 0; /* starts under the navigation bar, so the top corner shows */
   width: calc(var(--gutter) * 2.6);
   background: url("/images/winter/frost.webp") 0 0 / 100% 100% no-repeat;
-  opacity: 0.85;
 }
 
 .frostLeft { left: 0; }
