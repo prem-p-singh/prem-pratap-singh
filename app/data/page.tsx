@@ -87,16 +87,16 @@ export default function DataPage() {
                     </p>
                   )}
                   {post.keyStats && post.keyStats.length > 0 && (
-                    <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:mt-auto lg:pt-5">
+                    <dl className="mt-5 grid gap-3 min-[360px]:grid-cols-2 2xl:grid-cols-4 lg:mt-auto lg:pt-5">
                       {post.keyStats.map((stat) => (
                         <div
                           key={stat.label}
-                          className="flex flex-col-reverse justify-end rounded-none bg-data-wash px-4 py-3"
+                          className="flex flex-col-reverse justify-end rounded-none bg-data-wash px-3 py-3 sm:px-4"
                         >
                           <dt className="text-sm font-medium leading-snug text-foreground">
                             {stat.label}
                           </dt>
-                          <dd className="text-2xl font-medium tabular-nums text-data">
+                          <dd className="text-xl font-medium sm:text-2xl tabular-nums text-data">
                             {stat.value}
                           </dd>
                         </div>
