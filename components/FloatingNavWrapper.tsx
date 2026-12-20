@@ -78,7 +78,7 @@ export default function FloatingNavWrapper() {
           </Link>
 
           <div className="flex items-center gap-5">
-            <nav aria-label="Primary navigation" className="hidden items-center gap-7 lg:flex">
+            <nav aria-label="Primary navigation" className="hidden items-center gap-4 lg:flex xl:gap-7">
               {primaryNavigation.map((item) => (
                 <Link key={item.name} href={item.link} aria-current={current(item.link)} className={linkClass}>
                   {item.name}
