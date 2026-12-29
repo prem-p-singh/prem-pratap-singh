@@ -1,112 +1,110 @@
-import type { ComponentType } from "react";
-import SkillsMatrix from "@/components/SkillsMatrix";
-import {
-  CropBiologyIcon,
-  DataScienceIcon,
-  DiagnosticsIcon,
-  OmicsIcon,
-  ResearchDeliveryIcon,
-  type IconProps,
-} from "@/components/icons/PortfolioIcons";
+"use client";
 
-type Tone = "field" | "biology" | "data" | "decision";
+import { useState } from "react";
+import { skills } from "@/profile/personal";
 
-const capabilityPillars: Array<{
-  title: string;
-  description: string;
-  methods: string[];
-  icon: ComponentType<IconProps>;
-  tone: Tone;
-}> = [
-  {
-    title: "Crop biology",
-    description: "Read disease in the plant and design sampling around the biological question.",
-    methods: ["Plant pathology", "Field sampling", "Infection assays"],
-    icon: CropBiologyIcon,
-    tone: "field",
-  },
-  {
-    title: "Molecular diagnostics",
-    description: "Build quantitative assays that move from laboratory validation to field use.",
-    methods: ["RT-qPCR", "Digital PCR", "Assay validation"],
-    icon: DiagnosticsIcon,
-    tone: "biology",
-  },
-  {
-    title: "Omics & analytical",
-    description: "Measure gene activity and chemistry across the same biological system.",
-    methods: ["RNA-seq", "GC-MS", "LC-MS/MS"],
-    icon: OmicsIcon,
-    tone: "decision",
-  },
-  {
-    title: "Data science",
-    description: "Turn complex measurements into reproducible models and interpretable evidence.",
-    methods: ["Python & R", "Machine learning", "Statistical modeling"],
-    icon: DataScienceIcon,
-    tone: "data",
-  },
-  {
-    title: "Research delivery",
-    description: "Make the work reusable, reviewable, and clear to collaborators and decision-makers.",
-    methods: ["Reproducible pipelines", "SOPs", "Scientific writing"],
-    icon: ResearchDeliveryIcon,
-    tone: "field",
-  },
-];
+const domainDescriptions: Record<string, string> = {
+  "Molecular Diagnostics & Assay Development":
+    "Quantitative detection assays validated from standard curves to commercial vineyard sampling.",
+  "Molecular Biology":
+    "Core wet-lab bench techniques supporting protein and nucleic-acid characterization.",
+  "NGS Workflow & Library Preparation":
+    "End-to-end sequencing pipelines handling hundreds of field plant tissues cleanly.",
+  "Computational Biology & Software Engineering":
+    "Reproducible, container-locked analysis code built for Linux and HPC clusters.",
+  "Bioinformatics & Statistical Analysis":
+    "Connecting gene expression, multi-omics, and environmental covariates to causal mechanisms.",
+  "Analytical Chemistry & Metabolomics":
+    "Targeted chemistry linking berry quality and bioactive plant compounds to transcriptional shifts.",
+  "Plant Pathology & Disease Biology":
+    "Field and postharvest disease systems spanning grapevines, grains, and food-borne molds.",
+  "Documentation, Communication & Cross-Functional Work":
+    "Translating laboratory and computational work into clear standards and publications.",
+};
+
+const totalMethods = skills.reduce((sum, domain) => sum + domain.items.length, 0);
 
 export default function ResearchSnapshot() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const current = skills[activeIndex] ?? skills[0];
+
   return (
     <section
       id="capabilities"
-      className="guided-scroll-section"
+      className="band band-surface"
       aria-labelledby="research-snapshot-title"
     >
       <div className="shell">
-        <div className="grid gap-x-8 gap-y-10 py-[var(--section-gap-s)] lg:grid-cols-12">
-          <div className="room-title lg:col-span-12">
-            <h2
-              id="research-snapshot-title"
-              className="mt-3 text-3xl leading-tight text-foreground sm:text-4xl"
-            >
-              <span>Crop biology is my domain.</span> <span>Data science is how I investigate it.</span>
+        <div className="section-bar">
+          <div>
+            <h2 id="research-snapshot-title" className="section-heading">
+              Eight technical domains. {totalMethods} verified methods.
             </h2>
-            <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-muted-foreground">
-              I connect plant pathology and molecular measurement with computation, statistics, and reproducible research delivery.
+            <p className="section-sub">
+              Every assay, instrument, and computational method listed below is backed directly by published manuscripts or open repositories.
             </p>
           </div>
+        </div>
 
-          {/* A field guide: the capability in Prata, what it does, then its methods, on ruled rows. */}
-          <ul className="index-list lg:col-span-12">
-            {capabilityPillars.map((pillar) => (
-              <li key={pillar.title} className="grid gap-x-8 gap-y-3 py-7 lg:grid-cols-12 lg:items-baseline">
-                <h3 className="text-[length:var(--text-2xl)] leading-tight lg:col-span-4">{pillar.title}</h3>
-                <p className="max-w-[46ch] text-ink-2 lg:col-span-5">{pillar.description}</p>
-                <ul
-                  className="grid gap-1 text-xs font-medium text-muted lg:col-span-3"
-                  aria-label={`${pillar.title} methods`}
+        <div
+          id="skills"
+          className="grid scroll-mt-24 border border-rule bg-paper lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
+        >
+          <div className="border-b border-rule lg:border-b-0 lg:border-r" role="tablist" aria-label="Technical competency domains">
+            {skills.map((domain, idx) => {
+              const active = idx === activeIndex;
+              return (
+                <button
+                  key={domain.category}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveIndex(idx)}
+                  className={`flex w-full items-center justify-between gap-4 border-b border-rule border-l-2 px-4 py-4 text-left text-[15px] font-semibold transition-colors last:border-b-0 ${
+                    active
+                      ? "border-l-accent bg-paper-3 text-ink"
+                      : "border-l-transparent bg-transparent text-ink-2 hover:bg-paper-2 hover:text-ink"
+                  }`}
                 >
-                  {pillar.methods.map((method) => (
-                    <li key={method}>{method}</li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
+                  <span>{domain.category}</span>
+                  <span
+                    className={`font-mono text-[12.5px] ${
+                      active ? "text-accent" : "text-muted"
+                    }`}
+                  >
+                    {String(domain.items.length).padStart(2, "0")}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
-          <details id="skills" className="scroll-mt-24 lg:col-span-12">
-            <summary className="cursor-pointer list-none text-sm text-muted-foreground marker:content-none lg:grid lg:grid-cols-12 lg:gap-x-8">
-              <span className="block lg:col-span-12">
-                Eight technical domains, 96 methods and research practices.{" "}
-                <span className="font-medium text-ink underline decoration-accent underline-offset-4">
-                  Open the full capability index
-                </span>
-              </span>
-            </summary>
-            <div className="pt-8">
-              <SkillsMatrix />
+          <div className="bg-paper-3 p-6 sm:p-8 lg:p-9">
+            <div className="font-mono text-[12px] tracking-[0.08em] text-accent">
+              DOMAIN {String(activeIndex + 1).padStart(2, "0")} · {current.items.length} VERIFIED METHODS
             </div>
-          </details>
+            <h3 className="mt-2.5 text-2xl font-bold tracking-[-0.02em] text-ink">
+              {current.category}
+            </h3>
+            {domainDescriptions[current.category] && (
+              <p className="mt-2.5 text-[15px] text-ink-2">
+                {domainDescriptions[current.category]}
+              </p>
+            )}
+            <ol className="mt-6 grid border-t border-rule sm:grid-cols-2 sm:gap-x-7">
+              {current.items.map((item, mi) => (
+                <li
+                  key={item}
+                  className="flex items-baseline gap-2.5 border-b border-[var(--rule-subtle)] py-2.5 text-[14.5px] text-ink"
+                >
+                  <span className="font-mono text-[11px] text-muted">
+                    {String(mi + 1).padStart(2, "0")}
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </section>

@@ -159,11 +159,11 @@ export default async function BlogPostPage({ params }: Props) {
             <div className="flex flex-wrap gap-px bg-border">
               <div className="flex min-w-64 flex-1 items-center gap-3 bg-card px-5 py-4 sm:px-6">
                 <Image
-                  src="/images/portrait.jpg"
+                  src="/images/headshot-1.jpg"
                   alt="Prem Pratap Singh"
                   width={40}
                   height={40}
-                  className="size-10 rounded-full object-cover"
+                  className="size-10 border border-rule object-cover object-top"
                 />
                 <div className="text-sm leading-normal">
                   <p className="font-medium text-foreground">Prem Pratap Singh</p>

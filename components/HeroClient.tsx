@@ -1,189 +1,196 @@
 import Image from "next/image";
-import Link from "next/link";
-import type { ComponentType, SVGProps } from "react";
-import { Mail } from "lucide-react";
-import { GitHubMark, LinkedInMark, ScholarMark } from "@/components/icons/BrandIcons";
-import { CropBiologyIcon, DataScienceIcon, DiagnosticsIcon } from "@/components/icons/PortfolioIcons";
-import { education, workExperience } from "@/profile/experience";
 import { personal } from "@/profile/personal";
 import { bookChapters, publications } from "@/profile/publications";
 
-// The current full role: the first one still running that is not part-time.
-const currentRole = workExperience.find(
-  (role) => role.endDate === "Present" && !role.title.includes("part-time")
-);
-const articleCount = publications.filter(
-  (publication) => publication.venue !== "In Preparation"
+const publishedArticleCount = publications.filter(
+  (p) => p.venue !== "In Preparation"
 ).length;
+const totalPublished = publishedArticleCount + bookChapters.length;
 
-const doctorate = education[0];
-
-// The profile, written as a professional summary: what the role is, what the
-// work covers, and what it has delivered. Every figure comes from the profile data.
-const facts: Array<{ label: string; value: string }> = [
-  ...(currentRole
-    ? [{ label: "Role", value: `${currentRole.title}, ${currentRole.organization}` }]
-    : []),
+const ledgerMetrics = [
   {
-    label: "Focus",
-    value: "AI-assisted discovery in the biology domain",
+    idx: "01",
+    value: String(totalPublished),
+    unit: "+",
+    label: `Peer-reviewed works (${publishedArticleCount} articles, ${bookChapters.length} chapters)`,
   },
   {
-    label: "Expertise",
-    value:
-      "Molecular diagnostics (digital PCR, RT-qPCR), multi-omics (RNA sequencing), machine learning for biomarker discovery, evaluation of scientific reasoning in AI models, and analysis pipelines in R, Python and Snakemake",
+    idx: "02",
+    value: "327",
+    unit: "",
+    label: "Commercial vineyard RNA-seq libraries",
   },
   {
-    label: "Track record",
-    value: `300+ samples sequenced across 10+ commercial vineyard blocks. ${articleCount} peer-reviewed articles and ${bookChapters.length} book chapters`,
+    idx: "03",
+    value: "1.3",
+    unit: "B+",
+    label: "Sequencing reads processed via Snakemake",
   },
-  ...(doctorate
-    ? [
-        {
-          label: "Background",
-          value: `${doctorate.title}. Postdoctoral research at UC Davis, 2023 to 2026`,
-        },
-      ]
-    : []),
   {
-    label: "Recognition",
-    value: "M.Sc. Gold Medal. Best Poster Award, International Conference on Phytopathology, 2020",
+    idx: "04",
+    value: "2.29",
+    unit: "×",
+    label: "Stronger candidate marker signal in GRBV",
   },
 ];
 
-const tags = ["Plant pathology", "Computational biologist", "AI for science"];
-
-const links: Array<{ label: string; href: string; icon: ComponentType<SVGProps<SVGSVGElement>> }> = [
-  { label: personal.email, href: `mailto:${personal.email}`, icon: Mail },
-  { label: "GitHub", href: personal.social.github, icon: GitHubMark },
-  { label: "LinkedIn", href: personal.social.linkedin, icon: LinkedInMark },
-  { label: "Google Scholar", href: personal.social.googleScholar, icon: ScholarMark },
+const credentials = [
+  {
+    label: "Current",
+    value: "Research Fellow, Infinity Fellowship · MOVE Fellow, Handshake AI",
+  },
+  {
+    label: "Postdoc",
+    value: "University of California, Davis (2023 to 2026) — Grapevine Red Blotch Virus multi-omics",
+  },
+  {
+    label: "Doctorate",
+    value: "Ph.D. in Plant Pathology & Computational Biology, Banaras Hindu University (M.Sc. Gold Medalist)",
+  },
+  {
+    label: "Leadership",
+    value: "Scientific Leadership Program, Lawrence Berkeley National Laboratory (2025)",
+  },
 ];
 
-// One icon for each of personal.heroRoles, in the same order.
-const roleIcons = [CropBiologyIcon, DataScienceIcon, DiagnosticsIcon];
-
-// The bio's first sentence heads the profile; the rest is its paragraph.
-const bioBreak = personal.heroBio.indexOf(". ") + 1;
-const bioHead = personal.heroBio.slice(0, bioBreak);
-const bioBody = personal.heroBio.slice(bioBreak).trim();
+const profileLinks = [
+  { label: "Scholar", href: personal.social.googleScholar },
+  { label: "GitHub", href: personal.social.github },
+  { label: "LinkedIn", href: personal.social.linkedin },
+  { label: "ORCID", href: personal.social.orcid },
+];
 
 export default function HeroClient() {
   return (
     <>
-      {/* Poster hero: cropland fills the first screen; the name, one sentence
-          and the actions rest low and left over a scrim in the page's green. */}
+      {/* 1. Opening Darkroom Cinema Split + Macro Vineyard Plate */}
       <section
         id="about"
-        className="guided-scroll-section relative flex min-h-[100dvh] items-end overflow-hidden pb-20 pt-32 max-lg:min-h-[86dvh] max-lg:pb-12"
+        className="guided-scroll-section relative flex min-h-[min(100dvh,860px)] flex-col justify-between overflow-hidden bg-paper pt-[calc(60px+clamp(32px,5vh,64px))]"
       >
-        <div
-          data-slot="hero"
-          data-alt="Your own field: a vineyard block or crop rows you have sampled, wide, in low light"
-          className="absolute inset-0"
-        >
-          <Image
-            src="/images/photos/palousefromsteptoebuttemay2023-2-1920.jpg"
-            alt="Rolling green wheat fields in low morning light, seen from above"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[50%_72%]"
+        <div className="pointer-events-none absolute inset-0 z-[1]" aria-hidden="true">
+          <div className="absolute right-0 top-0 h-full w-full lg:w-[60%]">
+            <Image
+              src="/images/photos/ripe-zinfandel-grapes-in-dry-creek-valley-8958-1920.jpg"
+              alt=""
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 60vw"
+              className="object-cover object-[40%_34%] opacity-55 brightness-[0.82] contrast-[1.06] saturate-[0.86] lg:opacity-100"
+            />
+          </div>
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, #0a0b0d 0%, #0a0b0d 38%, rgba(10,11,13,0.86) 53%, rgba(10,11,13,0.24) 78%, rgba(10,11,13,0.52) 100%), linear-gradient(180deg, rgba(10,11,13,0.62) 0%, transparent 24%, transparent 66%, #0a0b0d 100%)",
+            }}
           />
         </div>
-        {/* The scrim sits above the slot's picture, behind the text's side only. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 z-[2] bg-[linear-gradient(90deg,color-mix(in_oklab,var(--color-paper)_90%,transparent)_0%,color-mix(in_oklab,var(--color-paper)_68%,transparent)_38%,color-mix(in_oklab,var(--color-paper)_12%,transparent)_78%),linear-gradient(0deg,color-mix(in_oklab,var(--color-paper)_82%,transparent)_0%,transparent_46%)]"
-        />
-        <div className="shell relative z-[3]">
-          <h1>{personal.name}</h1>
-          <p className="lead mt-6 text-ink">{personal.heroStatement}</p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <a href="#capabilities" className="btn-primary">
-              Explore research
-            </a>
-            <Link href="/cv" className="btn-outline bg-paper">
-              CV
-            </Link>
+
+        <div className="shell relative z-[3] my-auto py-8 sm:py-12">
+          <div className="max-w-[780px]">
+            <div className="hero-coord">
+              Plant Pathology · Molecular Diagnostics · Multi-Omics
+            </div>
+            <h1 className="mt-5 font-extrabold leading-[1.04] tracking-[-0.035em] text-ink">
+              From vineyard biology
+              <br />
+              to validated crop models.
+            </h1>
+            <p className="mt-5 max-w-[48ch] text-[clamp(1rem,1.3vw,1.15rem)] leading-[1.6] text-ink-2">
+              Plant scientist and computational biologist uniting field sampling, digital PCR assays, and reproducible pipelines into decision-ready ag-bio R&amp;D.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <a href="#programs" className="btn-primary">
+                <span>Explore Research</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="#software" className="btn-frame">
+                <span>▸ Watch RNASeq v3.0</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Numbered Specimen Ledger */}
+        <div className="relative z-[3] border-t border-rule bg-[#0a0b0d]/75 backdrop-blur-md">
+          <div className="shell grid sm:grid-cols-2 lg:grid-cols-4">
+            {ledgerMetrics.map((m, i) => (
+              <div
+                key={m.idx}
+                className={`border-b border-rule py-5 sm:py-5 lg:border-b-0 lg:border-r lg:pr-6 ${
+                  i > 0 ? "lg:pl-6" : ""
+                } last:border-b-0 lg:last:border-r-0 lg:last:pr-0`}
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <div className="num text-[clamp(1.65rem,2.2vw,2.15rem)] font-extrabold leading-none tracking-[-0.03em] text-ink">
+                    {m.value}
+                    {m.unit && <span className="text-accent">{m.unit}</span>}
+                  </div>
+                  <span className="font-mono text-[11px] text-muted">{m.idx}</span>
+                </div>
+                <p className="mt-2 text-[13px] text-ink-2">{m.label}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* The profile: the portrait beside the facts a recruiter reads first. */}
-      <section aria-labelledby="profile-title" className="bg-paper-2 py-[var(--section-gap-s)]">
-        <div className="shell grid items-center gap-x-8 gap-y-12 lg:grid-cols-12">
-          <figure className="mx-auto w-full max-w-md lg:col-span-5 lg:mx-0 lg:max-w-none">
-            <div className="photo-frame relative aspect-[4/5] w-full overflow-hidden bg-paper-3">
+      {/* 2. Executive Studio Portrait & Scientific Dossier */}
+      <section aria-labelledby="profile-title" className="band band-surface">
+        <div className="shell grid items-start gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-16 xl:gap-20">
+          <figure className="border border-[var(--color-rule-strong)] bg-paper-3 p-2.5">
+            <div className="relative aspect-[4/5] w-full overflow-hidden bg-paper">
               <Image
-                src="/images/portrait.jpg"
-                alt={personal.name}
+                src="/images/headshot-1.jpg"
+                alt="Prem Pratap Singh, Ph.D."
                 fill
-                sizes="(min-width: 1024px) 32rem, 90vw"
-                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 420px"
+                className="object-cover object-[50%_15%] contrast-[1.03]"
               />
             </div>
-            <figcaption>
-              <ul>
-                {personal.heroRoles.map(({ name, detail }, i) => {
-                  const Icon = roleIcons[i];
-                  return (
-                    <li key={name} className="flex items-center gap-5 border-b border-rule py-5">
-                      <Icon size={40} className="shrink-0 text-accent" />
-                      <div>
-                        <p className="font-display text-2xl leading-tight text-ink">{name}</p>
-                        <p className="mt-1 text-sm text-ink-2">{detail}</p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
+            <figcaption className="mt-2.5 flex items-center justify-between gap-3 border-t border-rule px-1 pb-0.5 pt-3 font-mono text-[12px] text-muted">
+              <span>FIG. 00 — PREM PRATAP SINGH, PH.D.</span>
+              <span>DAVIS, CA</span>
             </figcaption>
           </figure>
 
-          <div className="lg:col-span-6 lg:col-start-7">
-            <h2 id="profile-title" className="text-[length:var(--text-display-s)]">
-              {bioHead}
+          <div>
+            <h2 id="profile-title" className="section-heading">
+              One scientist across the field, the bench, and the code.
             </h2>
-            <p className="lead mt-6 text-ink-2">{bioBody}</p>
+            <p className="section-sub">
+              Nothing is lost between teams when the same scientist designs the sampling plan, runs the digital PCR and sequencing libraries, and writes the statistical model. Following three years leading CDFA- and USDA-funded grapevine virology research at UC Davis, my focus is advancing agricultural R&amp;D and scientific AI.
+            </p>
 
-            <dl className="mt-10 border-t border-rule text-sm">
-              {facts.map((fact) => (
+            <dl className="mt-8 border-t border-rule">
+              {credentials.map((item) => (
                 <div
-                  key={fact.label}
-                  className="grid gap-x-8 gap-y-1 border-b border-rule py-4 sm:grid-cols-[7rem_minmax(0,1fr)]"
+                  key={item.label}
+                  className="grid gap-x-6 gap-y-1.5 border-b border-rule py-4 sm:grid-cols-[145px_minmax(0,1fr)]"
                 >
-                  <dt className="text-xs font-medium leading-6 text-muted">{fact.label}</dt>
-                  <dd className="tabular-nums text-ink">{fact.value}</dd>
+                  <dt className="pt-0.5 font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-muted">
+                    {item.label}
+                  </dt>
+                  <dd className="text-[15px] text-ink">{item.value}</dd>
                 </div>
               ))}
             </dl>
 
-            <ul className="mt-8 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-muted">
-              {tags.map((tag) => (
-                <li key={tag}>{tag}</li>
+            <div className="mt-7 flex flex-wrap gap-2.5">
+              {profileLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 border border-rule px-3.5 py-2 font-mono text-[12.5px] font-semibold uppercase tracking-[0.04em] text-ink-2 no-underline transition-colors hover:border-accent hover:bg-[var(--accent-dim)] hover:text-ink"
+                >
+                  {link.label} ↗
+                </a>
               ))}
-            </ul>
-
-            <ul className="mt-8 flex flex-wrap gap-2 text-xs font-medium">
-              {links.map((link) => {
-                const external = !link.href.startsWith("mailto:");
-                const Icon = link.icon;
-                return (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      target={external ? "_blank" : undefined}
-                      rel={external ? "noopener noreferrer" : undefined}
-                      className="paper-control inline-flex min-h-11 items-center gap-2 px-4"
-                    >
-                      <Icon className="size-5 shrink-0 text-ink" strokeWidth={1.8} aria-hidden="true" />
-                      {link.label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
+            </div>
           </div>
         </div>
       </section>

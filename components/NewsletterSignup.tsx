@@ -55,7 +55,7 @@ export default function NewsletterSignup() {
         action: "newsletter_signup",
         appearance: "interaction-only",
         size: "flexible",
-        theme: "auto",
+        theme: "dark",
         callback: (token) => {
           setTurnstileToken(token);
           setTurnstileReady(true);
@@ -141,13 +141,7 @@ export default function NewsletterSignup() {
   };
 
   return (
-    // One column of the close: the name, its line, then the field and button.
-    <div className="py-8 lg:pl-8">
-      <div>
-        <h3>Occasional field notes</h3>
-        <p className="mt-2 text-sm text-muted-foreground">New research, no noise.</p>
-      </div>
-
+    <div className="mt-10 border-t border-[var(--color-rule-strong)] pt-7">
       {turnstileConfigured ? (
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
@@ -156,24 +150,29 @@ export default function NewsletterSignup() {
         />
       ) : null}
 
-      <div className="mt-4">
-      <form onSubmit={handleSubmit} className="flex flex-col gap-2">
-        <label htmlFor="newsletter-email" className="text-sm font-medium text-muted-foreground">
-          Email address
-        </label>
-        <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-5">
+        <div>
+          <p className="text-sm font-medium text-ink-2">
+            Monthly research notes on crop pathology and multi-omics.
+          </p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="flex flex-wrap items-center gap-3">
+          <label htmlFor="newsletter-email" className="visually-hidden">
+            Email address
+          </label>
           <input
             id="newsletter-email"
             type="email"
             name="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            placeholder="your@email.com"
+            placeholder="name@organization.com"
             autoComplete="email"
             required
             disabled={formState === "submitting"}
             aria-describedby="newsletter-status"
-            className="paper-control min-w-0 flex-1 px-4 py-2.5 text-sm placeholder:text-muted-foreground disabled:cursor-wait disabled:opacity-65"
+            className="h-[42px] w-64 border-0 border-b border-[var(--color-rule-strong)] bg-[#0a0b0d]/70 px-3 text-sm text-ink placeholder:text-muted focus:border-accent focus:outline-none disabled:cursor-wait disabled:opacity-65"
           />
 
           <div className="absolute -left-[9999px]" aria-hidden="true">
@@ -184,33 +183,33 @@ export default function NewsletterSignup() {
           <button
             type="submit"
             disabled={formState === "submitting" || !turnstileReady || !turnstileConfigured}
-            className="btn-primary text-sm disabled:cursor-wait disabled:opacity-60"
+            className="btn-frame btn-sm h-[42px]"
           >
             {formState === "submitting"
-              ? "Subscribing…"
+              ? "Subscribing..."
               : !turnstileConfigured
                 ? "Unavailable"
-              : turnstileReady
-                ? "Subscribe"
-                : "Checking…"}
+                : turnstileReady
+                  ? "Subscribe"
+                  : "Checking..."}
           </button>
-        </div>
+        </form>
+      </div>
 
-        <div
-          ref={turnstileContainerRef}
-          className="min-h-0 w-full overflow-hidden empty:hidden"
-          aria-label="Newsletter security check"
-        />
-      </form>
+      <div
+        ref={turnstileContainerRef}
+        className="mt-3 min-h-0 w-full overflow-hidden empty:hidden"
+        aria-label="Newsletter security check"
+      />
 
       <p
         id="newsletter-status"
-        className={`mt-3 min-h-5 text-xs ${
+        className={`mt-2.5 min-h-5 font-mono text-xs ${
           formState === "error"
             ? "text-danger"
             : formState === "success"
-              ? "text-foreground"
-              : "text-muted-foreground"
+              ? "text-accent"
+              : "text-muted"
         }`}
         role={formState === "error" ? "alert" : "status"}
         aria-live="polite"
@@ -218,9 +217,8 @@ export default function NewsletterSignup() {
         {message ||
           (turnstileConfigured
             ? "Confirmation required. Unsubscribe anytime."
-            : "Newsletter signup is temporarily unavailable.")}
+            : "Newsletter signup is available when configured on production.")}
       </p>
-      </div>
     </div>
   );
 }

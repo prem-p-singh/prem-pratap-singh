@@ -14,48 +14,29 @@ export interface Publication {
   abstract?: string;
 }
 
-const typeLabels = {
-  journal: "Journal",
-  conference: "Conference",
-  preprint: "Preprint",
-  thesis: "Thesis",
-  book: "Book Chapter",
-};
-
-// The previous design coloured two types: data for articles, decision for chapters.
-const typeTags: Record<Publication["type"], string> = {
-  journal: "border-data/20 bg-data-wash text-data",
-  conference: "border-field/20 bg-field-wash text-field",
-  preprint: "border-biology/20 bg-biology-wash text-biology",
-  thesis: "border-field/20 bg-field-wash text-field",
-  book: "border-decision/20 bg-decision-wash text-decision",
-};
-
-/** One publication as a row in the archive panel: year and type tag, then title, authors, venue, methods. */
 export default function PublicationCard({ publication }: { publication: Publication }) {
-  const { title, authors, venue, year, type, methods, links } = publication;
-  const href = links?.paper && links.paper !== "#" ? links.paper : undefined;
+  const { title, venue, year, type, methods, links } = publication;
+  const href =
+    links?.doi && links.doi !== "#"
+      ? links.doi
+      : links?.paper && links.paper !== "#"
+        ? links.paper
+        : undefined;
 
   return (
-    <div className="grid gap-x-6 gap-y-3 sm:grid-cols-[8.5rem_1fr]">
-      <p className="flex items-center gap-3 sm:flex-col sm:items-start sm:gap-2">
-        <span className="text-base font-medium leading-normal tabular-nums text-foreground">
-          {year}
-        </span>
-        <span className={`rounded-none border px-3 py-1 text-xs font-medium ${typeTags[type]}`}>
-          {typeLabels[type]}
-        </span>
-      </p>
+    <div className="grid items-center gap-x-6 gap-y-2 sm:grid-cols-[72px_minmax(0,1fr)_auto]">
+      <span className="font-mono text-[14px] font-semibold text-accent tabular-nums">
+        {year}
+      </span>
 
       <div>
-        {/* The base h3 rule is unlayered, so the sans needs the important flag to win. */}
-        <h3 className="font-sans! text-wrap! text-base font-medium leading-snug text-foreground">
+        <h3 className="font-sans! text-[15.5px] font-semibold leading-snug tracking-normal text-ink">
           {href ? (
             <a
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-border underline-offset-4 transition-colors hover:text-field hover:decoration-field"
+              className="no-underline hover:text-accent hover:underline"
             >
               {title}
             </a>
@@ -63,12 +44,26 @@ export default function PublicationCard({ publication }: { publication: Publicat
             title
           )}
         </h3>
-        <p className="mt-2 text-sm text-muted-foreground">{authors.join(", ")}</p>
-        <p className="mt-1 text-sm text-foreground">{venue}</p>
-        {methods && methods.length > 0 && (
-          <p className="mt-1 text-sm text-muted-foreground">{methods.join(", ")}</p>
-        )}
+        <p className="mt-1 text-[13.5px] text-muted">
+          {venue}
+          {methods && methods.length > 0 ? ` · ${methods.slice(0, 3).join(", ")}` : ""}
+        </p>
       </div>
+
+      {href ? (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex justify-self-start whitespace-nowrap border border-[var(--color-rule-strong)] px-3 py-1.5 font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-ink-2 no-underline transition-colors hover:border-ink hover:bg-ink hover:text-paper sm:justify-self-end"
+        >
+          Read ↗
+        </a>
+      ) : (
+        <span className="inline-flex justify-self-start whitespace-nowrap border border-rule px-3 py-1.5 font-mono text-[11.5px] uppercase tracking-[0.06em] text-muted sm:justify-self-end">
+          {type === "book" ? "Chapter" : "Article"}
+        </span>
+      )}
     </div>
   );
 }

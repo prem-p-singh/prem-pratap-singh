@@ -1,18 +1,18 @@
 export const primaryNavigation = [
-  { name: "About", link: "/#about" },
-  { name: "Experience", link: "/#experience" },
-  { name: "Research", link: "/#research" },
+  { name: "Overview", link: "/#about" },
+  { name: "Software", link: "/#software" },
+  { name: "Research", link: "/#programs" },
   { name: "Methods", link: "/methods" },
   { name: "Data", link: "/data" },
   { name: "Blog", link: "/blog" },
 ];
 
 export const exploreNavigation = [
-  { name: "PhD research", detail: "Plant oils against a toxin-making mould", link: "/research" },
-  { name: "Postdoc research", detail: "A grapevine virus and the heat", link: "/research/postdoc" },
-  { name: "Projects", detail: "Selected research cases", link: "/#projects" },
-  { name: "Software", detail: "Open-source tools on GitHub", link: "/#software" },
-  { name: "Skills", detail: "Capability index", link: "/#skills" },
+  { name: "Postdoc research", detail: "Grapevine virus, heat stress, and 327 RNA-seq libraries", link: "/research/postdoc" },
+  { name: "PhD research", detail: "Plant oils against a toxin-making mold", link: "/research" },
+  { name: "Experience", detail: "Roles, mentorship, and impact", link: "/#experience" },
+  { name: "Capabilities", detail: "8 domains, 96 verified methods", link: "/#capabilities" },
+  { name: "Publications", detail: "60 peer-reviewed articles and chapters", link: "/#research" },
   { name: "Journey", detail: "Career progression", link: "/journey" },
-  { name: "Gallery", detail: "Field and laboratory", link: "/gallery" },
+  { name: "Gallery", detail: "Visual Lab and scientific figures", link: "/gallery" },
 ];

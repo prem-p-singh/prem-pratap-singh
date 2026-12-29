@@ -1,35 +1,23 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Manrope, Prata } from "next/font/google";
-// Named site.css, not globals.css: Vercel restored a cached build of the old
-// globals.css after the redesign and served the old styles with the new pages.
-// A new file name cannot match that cache.
-import "./site.css";
+import { IBM_Plex_Mono, Schibsted_Grotesk } from "next/font/google";
+// Named monograph.css so Vercel never restores a cached build of site.css or globals.css.
+import "./monograph.css";
 import FloatingNavWrapper from "@/components/FloatingNavWrapper";
 import Footer from "@/components/Footer";
 import CvDialog from "@/components/CvDialog";
-import Snowfall from "@/components/Snowfall";
 import MicrosoftClarity from "@/components/analytics/MicrosoftClarity";
 
-// Hedgerow's faces. Prata ships one weight; Manrope carries body, labels and
-// controls; IBM Plex Mono is the outlier, used only inside code.
-const display = Prata({
-  variable: "--font-prata",
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-const text = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-});
-
-const mono = IBM_Plex_Mono({
+const plex = IBM_Plex_Mono({
   variable: "--font-plex",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -41,8 +29,23 @@ export const metadata: Metadata = {
     default: "Prem Pratap Singh, Ph.D. | Plant Scientist · Data Scientist",
     template: "%s | Prem Pratap Singh",
   },
-  description: "Plant scientist and data scientist combining field biology, molecular diagnostics, multi-omics, and reproducible analysis to improve crop decisions.",
-  keywords: ["Plant Science", "Data Science", "Grapevine Virology", "GRBV", "Postharvest Biology", "Food Safety", "Multi-omics", "Bioinformatics", "Machine Learning", "UC Davis", "Research Fellow", "RNA-seq", "Plant Pathology"],
+  description:
+    "Plant scientist and data scientist combining field biology, molecular diagnostics, multi-omics, and reproducible analysis to improve crop decisions.",
+  keywords: [
+    "Plant Science",
+    "Data Science",
+    "Grapevine Virology",
+    "GRBV",
+    "Postharvest Biology",
+    "Food Safety",
+    "Multi-omics",
+    "Bioinformatics",
+    "Machine Learning",
+    "UC Davis",
+    "Research Fellow",
+    "RNA-seq",
+    "Plant Pathology",
+  ],
   authors: [{ name: "Prem Pratap Singh", url: siteUrl }],
   creator: "Prem Pratap Singh",
   publisher: "Prem Pratap Singh",
@@ -52,13 +55,22 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: "Prem Pratap Singh",
     title: "Prem Pratap Singh, Ph.D. | Plant Scientist · Data Scientist",
-    description: "Plant scientist and data scientist combining field biology, molecular diagnostics, multi-omics, and reproducible analysis to improve crop decisions.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Prem Pratap Singh, plant scientist and data scientist" }],
+    description:
+      "Plant scientist and data scientist combining field biology, molecular diagnostics, multi-omics, and reproducible analysis to improve crop decisions.",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Prem Pratap Singh, plant scientist and data scientist",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Prem Pratap Singh, Ph.D. | Plant Scientist · Data Scientist",
-    description: "Plant scientist and data scientist combining field biology, molecular diagnostics, multi-omics, and reproducible analysis to improve crop decisions.",
+    description:
+      "Plant scientist and data scientist combining field biology, molecular diagnostics, multi-omics, and reproducible analysis to improve crop decisions.",
     images: ["/opengraph-image"],
   },
   robots: {
@@ -89,7 +101,7 @@ const personJsonLd = {
   jobTitle: "Plant Scientist and Data Scientist",
   description:
     "Plant scientist and data scientist combining field biology, molecular diagnostics, multi-omics, and reproducible analysis on commercial crop systems.",
-  image: `${siteUrl}/images/portrait.jpg`,
+  image: `${siteUrl}/images/headshot-1.jpg`,
   url: siteUrl,
   email: "pr0982@gmail.com",
   worksFor: {
@@ -171,7 +183,7 @@ const profilePageJsonLd = {
     url: siteUrl,
   },
   dateCreated: "2024-01-01T00:00:00+00:00",
-  dateModified: "2026-08-11T00:00:00+00:00",
+  dateModified: "2026-12-29T00:00:00+00:00",
 };
 
 export default function RootLayout({
@@ -182,7 +194,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${text.variable} ${mono.variable}`}
+      className={`${schibsted.variable} ${plex.variable}`}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
     >
@@ -202,16 +214,13 @@ export default function RootLayout({
         <link rel="alternate" type="application/rss+xml" title="Prem Pratap Singh's Blog" href="/feed.xml" />
       </head>
       <body
-        className="antialiased min-h-screen flex flex-col"
+        className="antialiased min-h-screen flex flex-col bg-paper text-ink"
         suppressHydrationWarning
       >
         <FloatingNavWrapper />
-        <main className="flex-grow relative z-10">
-          {children}
-        </main>
+        <main className="flex-grow relative z-10">{children}</main>
         <Footer />
         <CvDialog />
-        <Snowfall />
         <MicrosoftClarity />
       </body>
     </html>
