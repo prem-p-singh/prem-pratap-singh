@@ -52,14 +52,14 @@ export default function JourneyImpact() {
 
   return (
     <div className="paper-panel p-6 sm:p-7">
-      <dl className="grid grid-cols-2 gap-3">
+      <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {cells.map((s) => (
           <div
             key={s.l}
-            className={`flex flex-col-reverse justify-end rounded-none px-4 py-3 ${s.wash}`}
+            className={`flex flex-col-reverse justify-end border border-rule px-4 py-3 ${s.wash}`}
           >
             <dt className="text-sm font-medium leading-snug text-foreground">{s.l}</dt>
-            <dd className={`text-2xl font-medium tabular-nums ${s.text}`}>{s.v}</dd>
+            <dd className={`whitespace-nowrap text-2xl font-medium tabular-nums ${s.text}`}>{s.v}</dd>
           </div>
         ))}
       </dl>

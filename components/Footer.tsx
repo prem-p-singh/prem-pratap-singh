@@ -87,11 +87,16 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3 border-t border-rule pt-6 text-xs text-muted lg:col-span-12">
-          <p className="font-mono uppercase tracking-[0.05em]">
-            &copy; {currentYear} {personal.name}
-          </p>
-          <p data-credits className="max-w-4xl leading-relaxed">
+        <div className="flex flex-col gap-3 border-t border-rule pt-6 text-xs text-muted lg:col-span-12">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <p className="font-mono uppercase tracking-[0.05em]">
+              &copy; {currentYear} {personal.name}
+            </p>
+            <Link href="/privacy" className={`font-mono uppercase tracking-[0.06em] ${linkClass}`}>
+              Privacy Notice
+            </Link>
+          </div>
+          <p data-credits className="leading-relaxed">
             Photographs:{" "}
             <a href="https://commons.wikimedia.org/wiki/File:Ripe_Zinfandel_grapes_in_Dry_Creek_Valley-8958.jpg" className={linkClass}>Frank Schulenburg</a> (CC BY-SA 4.0),{" "}
             <a href="https://commons.wikimedia.org/wiki/File:PalouseFromSteptoeButteMay2023-2.jpg" className={linkClass}>Caleb Riston</a> (CC BY 4.0),{" "}
@@ -102,9 +107,6 @@ export default function Footer() {
             <a href="https://commons.wikimedia.org/wiki/File:Vineyard_in_Cabrerolles.jpg" className={linkClass}>Christian Ferrer</a> (CC BY 4.0),{" "}
             <a href="https://unsplash.com/photos/clear-tea-cup-on-brown-surface-mRaNok_Ld6s" className={linkClass}>Lisa Hobbs</a> (Unsplash)
           </p>
-          <Link href="/privacy" className={`font-mono uppercase tracking-[0.06em] ${linkClass}`}>
-            Privacy
-          </Link>
         </div>
       </div>
     </footer>

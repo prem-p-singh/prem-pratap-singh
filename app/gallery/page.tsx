@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import VisualGallery, {
-  GalleryCollections,
-  type GalleryItem,
-} from "@/components/gallery/VisualGallery";
+import VisualGallery, { type GalleryItem } from "@/components/gallery/VisualGallery";
 import { getAllPosts } from "@/lib/mdx";
 import { getAllMethodPosts } from "@/lib/methods";
 
@@ -42,22 +39,15 @@ export default function GalleryPage() {
   return (
     <div className="min-h-screen pt-16">
       <div className="shell">
-        <header className="room-green room-bleed mb-10 grid gap-x-8 gap-y-8 pb-10 pt-10 sm:pt-12 lg:grid-cols-12 lg:items-end lg:pb-14 lg:pt-14">
-          <div className="lg:col-span-7">
-            <h1 className="mt-3 text-4xl leading-tight text-foreground sm:text-5xl lg:text-6xl">
-              The Visual Lab
-            </h1>
-            <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-muted-foreground">
-              A presentation wall for every blog and method visual, alongside the charts and maps that support the underlying evidence.
-            </p>
-          </div>
-
-          <ul className="paper-panel grid grid-cols-3 gap-2 p-5 sm:p-6 lg:col-span-5">
-            <GalleryCollections />
-          </ul>
+        <header className="room-green room-bleed mb-10 pb-10 pt-10 sm:pt-12 lg:pb-14 lg:pt-14">
+          <h1 className="mt-3 text-4xl leading-tight text-foreground sm:text-5xl lg:text-6xl">
+            The Visual Lab
+          </h1>
+          <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-muted-foreground">
+            A presentation wall for every blog and method visual, alongside the charts and maps that support the underlying evidence.
+          </p>
         </header>
 
-        {/* The gallery section opens with its own top rule, which also closes the header. */}
         <VisualGallery presentationItems={[...blogPresentations, ...methodPresentations]} />
       </div>
     </div>

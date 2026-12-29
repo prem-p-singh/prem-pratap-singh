@@ -49,7 +49,6 @@ const tagClass =
 export default function BlogPage() {
   const posts = getAllPosts();
   const featured = posts[0];
-  const library = posts.slice(1);
   // The header picture: the newest note that has one. The newest note itself may have none.
   const pictured = posts.find((post) => post.visualSummary || post.image);
   const featuredImage = featured?.visualSummary || featured?.image;
@@ -180,7 +179,7 @@ export default function BlogPage() {
           </article>
         )}
 
-        {library.length > 0 && <BlogSearchList posts={library} />}
+        {posts.length > 0 && <BlogSearchList posts={posts} />}
       </div>
     </div>
   );

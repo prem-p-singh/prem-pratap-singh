@@ -158,13 +158,13 @@ export default function JourneyChapters() {
           Choose a chapter.
         </p>
 
-        <ol className="mt-8 flex flex-col gap-2 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
+        <ol className="mt-8 flex w-full flex-col gap-2 sm:flex-row sm:items-center">
           {route.map((stop, index) => {
             return (
               <li key={stop.place} className="contents">
                 {index > 0 && (
                   <ArrowRight
-                    className="size-4 shrink-0 rotate-90 self-center text-muted-foreground sm:rotate-0 lg:rotate-90"
+                    className="size-4 shrink-0 rotate-90 self-center text-muted-foreground sm:rotate-0"
                     aria-hidden="true"
                   />
                 )}

@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function CvPage() {
   return (
-    <main className="min-h-screen pt-16">
-      <div className="mx-auto max-w-[90rem] px-4 pb-16 sm:px-6 lg:px-8 lg:pb-24">
+    <div className="min-h-screen pt-16">
+      <div className="shell pb-16 lg:pb-24">
         <header className="room-merlot room-bleed mb-10 pb-10 pt-10 sm:pt-12 lg:pt-14">
           <h1 className="mt-3 text-4xl leading-tight text-foreground sm:text-5xl lg:text-6xl">
             Download my CV
@@ -21,6 +21,6 @@ export default function CvPage() {
         </header>
         <CvDownloadForm />
       </div>
-    </main>
+    </div>
   );
 }

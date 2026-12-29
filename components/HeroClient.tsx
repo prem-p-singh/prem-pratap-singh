@@ -114,13 +114,15 @@ export default function HeroClient() {
         </div>
 
         {/* Bottom Numbered Specimen Ledger */}
-        <div className="relative z-[3] border-t border-rule bg-[#0a0b0d]/75 backdrop-blur-md">
+        <div className="relative z-[3] border-t border-rule bg-[#0a0b0d]/80 backdrop-blur-md">
           <div className="shell grid sm:grid-cols-2 lg:grid-cols-4">
             {ledgerMetrics.map((m, i) => (
               <div
                 key={m.idx}
-                className={`border-b border-rule py-5 sm:py-5 lg:border-b-0 lg:border-r lg:pr-6 ${
-                  i > 0 ? "lg:pl-6" : ""
+                className={`border-b border-rule py-5 ${
+                  i % 2 === 0 ? "sm:pr-6" : "sm:border-l sm:pl-6"
+                } ${i >= 2 ? "sm:border-b-0" : ""} lg:border-b-0 lg:border-l-0 lg:border-r lg:pr-6 ${
+                  i > 0 ? "lg:pl-6" : "lg:pl-0"
                 } last:border-b-0 lg:last:border-r-0 lg:last:pr-0`}
               >
                 <div className="flex items-baseline justify-between gap-2">

@@ -204,6 +204,7 @@ export default function Home() {
             src="/images/photos/vineyard-in-cabrerolles-1920.jpg"
             alt="Autumn vines in yellow rows with a single cypress beyond"
             fill
+            loading="eager"
             sizes="100vw"
             className="object-cover object-[50%_60%] brightness-[0.42] contrast-[1.08] saturate-[0.8]"
           />

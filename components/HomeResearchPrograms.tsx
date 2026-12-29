@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -131,6 +131,20 @@ export default function HomeResearchPrograms() {
   const [arc, setArc] = useState<ProgramKey>("postdoc");
   const [chapterIdx, setChapterIdx] = useState(0);
   const [lightbox, setLightbox] = useState<{ src: string; title: string; caption: string } | null>(null);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setLightbox(null);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [lightbox]);
 
   const program = PROGRAMS[arc];
   const chapter = program.chapters[chapterIdx];

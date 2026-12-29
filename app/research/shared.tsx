@@ -53,20 +53,32 @@ const narrowCount = (c: Chapter) => c.figures.filter((f) => !isWide(f)).length;
 export function FigureWell({ f, wide }: { f: Figure; wide: boolean }) {
   return (
     <figure className={wide ? "md:col-span-2" : undefined}>
-      {/* Thesis figures are drawn on white, so they sit on the cream paper in every band. */}
-      <div className="photo-frame bg-[var(--cream-paper)] p-4 sm:p-6">
-        <Image
-          src={f.src}
-          width={f.width}
-          height={f.height}
-          alt={f.alt}
-          sizes={wide ? "(min-width: 1024px) 90vw, 100vw" : "(min-width: 768px) 45vw, 100vw"}
-          className={`mx-auto h-auto w-full ${wide && !isWide(f) ? "max-w-2xl" : ""}`}
-        />
-      </div>
+      <a
+        href={f.src}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open full-size figure: ${f.alt}`}
+        className="block border border-rule bg-paper p-2.5 transition-colors hover:border-accent"
+      >
+        <div className="bg-[var(--cream-paper)] p-3 sm:p-5">
+          <Image
+            src={f.src}
+            width={f.width}
+            height={f.height}
+            alt={f.alt}
+            sizes={wide ? "(min-width: 1024px) 90vw, 100vw" : "(min-width: 768px) 45vw, 100vw"}
+            className={`mx-auto h-auto w-full ${wide && !isWide(f) ? "max-w-2xl" : ""}`}
+          />
+        </div>
+      </a>
       <figcaption className="mt-3">
         {f.takeaway && <span className="block max-w-[70ch] text-base leading-relaxed text-foreground">{f.takeaway}</span>}
-        <span className="mt-1 block text-sm text-muted">{f.label}</span>
+        <span className="mt-1 flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
+          <span>{f.label}</span>
+          <a href={f.src} target="_blank" rel="noopener noreferrer" className="font-mono text-xs uppercase tracking-[0.06em] text-accent no-underline hover:underline">
+            Open full size ↗
+          </a>
+        </span>
       </figcaption>
     </figure>
   );
@@ -145,8 +157,7 @@ export function PartHeader({ part, after }: { part: Part; after: ReactNode }) {
     <header id={part.id} className="shell guided-scroll-section">
       <div className="room-green room-bleed pb-12 pt-8 sm:pt-10">
         <ResearchSwitch current={part.id} />
-        {/* A photograph opens the page as it opens the homepage; credits sit in the footer. */}
-        <div data-slot className="mt-8 aspect-[16/9] sm:aspect-[21/9]">
+        <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden border border-rule bg-paper-2 sm:aspect-[21/9]">
           <Image src={part.photo.src} alt={part.photo.alt} fill priority sizes="100vw" className={part.photo.position} />
         </div>
         <p className="mt-10 text-sm font-medium text-muted lg:mt-14">{part.kicker}</p>
@@ -156,8 +167,8 @@ export function PartHeader({ part, after }: { part: Part; after: ReactNode }) {
         {/* The counts, set like the homepage: figures parted by rules. */}
         <dl className="mt-12 grid border-y border-rule sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-rule">
           {part.stats.map((st, i) => (
-            <div key={st.label} className="flex flex-col-reverse gap-3 border-t border-rule py-6 first:border-t-0 sm:border-t-0 lg:px-6 lg:first:pl-0">
-              <dt className="text-sm font-medium text-muted">{st.label}</dt>
+            <div key={st.label} className="flex flex-col-reverse justify-end gap-3 border-t border-rule py-6 first:border-t-0 sm:border-t-0 lg:px-6 lg:first:pl-0">
+              <dt className="text-sm font-medium leading-snug text-muted">{st.label}</dt>
               <dd className="figure text-[clamp(2.5rem,4.5vw,4rem)]" style={i === 0 ? accent : undefined}>{st.value}</dd>
             </div>
           ))}

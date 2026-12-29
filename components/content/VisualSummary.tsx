@@ -32,9 +32,9 @@ export default function VisualSummary({
           className="h-auto w-full"
         />
       </a>
-      <figcaption className="flex items-center justify-between gap-4 border-t border-border px-4 py-3 text-sm text-muted-foreground sm:px-5">
+      <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border px-4 py-3 text-sm text-muted-foreground sm:px-5">
         {credit ? (
-          <span>
+          <span className="min-w-0">
             Photo:{" "}
             <a href={credit.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
               {credit.author}
@@ -44,9 +44,14 @@ export default function VisualSummary({
         ) : (
           <span>{label}</span>
         )}
-        <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
-          Open full size <ExternalLink className="size-4" strokeWidth={1.7} aria-hidden="true" />
-        </span>
+        <a
+          href={src}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-medium text-foreground no-underline hover:text-accent hover:underline"
+        >
+          Open full size <ExternalLink className="size-4 shrink-0" strokeWidth={1.7} aria-hidden="true" />
+        </a>
       </figcaption>
     </figure>
   );

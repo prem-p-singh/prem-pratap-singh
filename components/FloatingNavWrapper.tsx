@@ -20,8 +20,16 @@ export default function FloatingNavWrapper() {
 
   const closeMobileMenu = () => setMobileOpen(false);
 
-  const current = (link: string) =>
-    pathname === link || pathname.startsWith(`${link}/`) ? "page" : undefined;
+  const current = (link: string) => {
+    if (link === "/#programs" && pathname.startsWith("/research")) return "page";
+    if (link.startsWith("/#")) return undefined;
+    return pathname === link || pathname.startsWith(`${link}/`) ? "page" : undefined;
+  };
+
+  const exploreActive =
+    pathname.startsWith("/gallery") ||
+    pathname.startsWith("/journey") ||
+    pathname.startsWith("/research");
 
   useEffect(() => {
     const sentinel = document.createElement("div");
@@ -120,6 +128,7 @@ export default function FloatingNavWrapper() {
                 ref={exploreButtonRef}
                 type="button"
                 onClick={() => setExploreOpen((open) => !open)}
+                aria-current={exploreActive ? "page" : undefined}
                 className="nav-rail-link flex items-center gap-1"
                 aria-haspopup="menu"
                 aria-expanded={exploreOpen}
@@ -193,7 +202,7 @@ export default function FloatingNavWrapper() {
         <div
           id="mobile-navigation"
           ref={mobileMenuRef}
-          className="fixed inset-x-0 top-[60px] z-[300] border-b border-[var(--color-rule-strong)] bg-[#0a0b0d]/98 px-6 pb-6 pt-2 lg:hidden"
+          className="fixed inset-x-0 top-[60px] z-[300] border-b border-[var(--color-rule-strong)] bg-[#0a0b0d] px-6 pb-6 pt-2 shadow-2xl lg:hidden"
         >
           <nav
             aria-label="Mobile navigation"

@@ -100,6 +100,7 @@ export default function HomeEvidenceLabs({
                         src={imgSrc}
                         alt={item.title}
                         fill
+                        loading="eager"
                         sizes={isWide ? "(max-width: 1024px) 100vw, 700px" : "(max-width: 1024px) 100vw, 420px"}
                         className="object-contain p-2 transition-transform duration-500 group-hover:scale-[1.02]"
                       />
@@ -109,6 +110,7 @@ export default function HomeEvidenceLabs({
                       src={imgSrc}
                       alt={item.title}
                       fill
+                      loading="eager"
                       sizes={isWide ? "(max-width: 1024px) 100vw, 700px" : "(max-width: 1024px) 100vw, 560px"}
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                     />

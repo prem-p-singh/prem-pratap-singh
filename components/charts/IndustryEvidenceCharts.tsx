@@ -152,17 +152,17 @@ export function ResearchOpportunityMatrix() {
   const height = 400;
   const left = 54;
   const right = 20;
-  const top = 34;
+  const top = 42;
   const bottom = 48;
   const minLog = Math.log10(10);
   const maxLog = Math.log10(2300);
   const x = (production: number) => left + ((Math.log10(production) - minLog) / (maxLog - minLog)) * (width - left - right);
-  const y = (papers: number) => top + (1 - papers / 3100) * (height - top - bottom);
+  const y = (papers: number) => top + (1 - papers / 3500) * (height - top - bottom);
   const xThreshold = x(300);
   const yThreshold = y(700);
   const labelOffsets: Record<string, [number, number]> = {
-    Coffee: [8, -8], Tomato: [8, -10], Grape: [8, 15], Potato: [8, -9],
-    Rice: [8, -9], Wheat: [-42, 17], Maize: [8, 15], Sugarcane: [-70, -9],
+    Coffee: [10, -8], Tomato: [10, 4], Grape: [10, 15], Potato: [10, -9],
+    Rice: [10, -9], Wheat: [-46, 17], Maize: [10, 15], Sugarcane: [-72, -9],
   };
 
   return (
@@ -451,14 +451,22 @@ export function GrowthStrategyMatrix() {
   const width = 720;
   const height = 420;
   const left = 58;
-  const right = 28;
-  const top = 34;
+  const right = 36;
+  const top = 38;
   const bottom = 52;
-  const x = (area: number) => left + ((area - 0.5) / 5.6) * (width - left - right);
-  const y = (production: number) => top + (1 - (production - 1) / 13.5) * (height - top - bottom);
+  const x = (area: number) => left + ((area - 0.5) / 5.7) * (width - left - right);
+  const y = (production: number) => top + (1 - (production - 1) / 14) * (height - top - bottom);
   const offsets: Record<string, [number, number]> = {
-    Tomato: [8, -8], Soybean: [-58, -10], Sugarcane: [8, 16], Maize: [8, -9],
-    Cassava: [8, 16], Banana: [-50, -9], Rice: [8, -9], Wheat: [8, 16], Potato: [8, -8], Barley: [8, 16],
+    Tomato: [12, -8],
+    Soybean: [-66, 4],
+    Sugarcane: [-66, 16],
+    Maize: [-20, -12],
+    Cassava: [12, 4],
+    Banana: [-56, 4],
+    Rice: [12, 4],
+    Wheat: [-20, -12],
+    Potato: [12, 14],
+    Barley: [12, -10],
   };
 
   return (
@@ -487,7 +495,7 @@ export function GrowthStrategyMatrix() {
           ))}
           {growth.map(([crop, area, production]) => {
             const [dx, dy] = offsets[crop];
-            const efficient = area <= 1.1 || production / area > 2;
+            const efficient = area <= 1.25;
             return (
               <g key={crop}>
                 {/* Shape as well as colour: circles are efficient, squares are land-led. */}
@@ -514,7 +522,7 @@ export function GrowthStrategyMatrix() {
         {growth
           .filter(([crop]) => ["Soybean", "Sugarcane", "Wheat", "Potato"].includes(crop))
           .map(([crop, area, production]) => {
-            const efficient = area <= 1.1 || production / area > 2;
+            const efficient = area <= 1.25;
             return (
               <div key={crop} className="grid grid-cols-[1fr_auto] gap-3 rounded-none bg-paper-2 px-4 py-3">
                 <div>

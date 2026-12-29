@@ -30,7 +30,7 @@ export default function PublicationsList({ publications }: { publications: Publi
       if (typeFilter !== "all" && p.type !== typeFilter) return false;
       if (methodFilter !== "all" && !p.methods?.includes(methodFilter)) return false;
       if (q) {
-        const hay = `${p.title} ${p.venue} ${p.year} ${(p.methods ?? []).join(" ")}`.toLowerCase();
+        const hay = `${p.title} ${p.authors.join(" ")} ${p.venue} ${p.year} ${(p.methods ?? []).join(" ")}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -49,7 +49,7 @@ export default function PublicationsList({ publications }: { publications: Publi
   return (
     <div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div className="arch-tabs" role="group" aria-label="Filter publications by type">
+        <div className="arch-tabs w-full sm:w-auto" role="group" aria-label="Filter publications by type">
           {(
             [
               { id: "all", label: `Published (${published.length})` },
@@ -62,32 +62,25 @@ export default function PublicationsList({ publications }: { publications: Publi
               type="button"
               aria-pressed={typeFilter === tab.id}
               onClick={() => selectType(tab.id)}
-              className={`arch-tab ${typeFilter === tab.id ? "active" : ""}`}
+              className={`arch-tab flex-1 px-3 sm:flex-initial sm:px-4 ${typeFilter === tab.id ? "active" : ""}`}
             >
               {tab.label}
             </button>
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-4">
-          <div className="search-line w-60">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute left-1.5 top-1/2 -translate-y-1/2 text-muted"
-            >
-              ⌕
-            </span>
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setShowAll(false);
-              }}
-              placeholder="Filter by journal or method..."
-              aria-label="Filter publications"
-            />
-          </div>
+        <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setShowAll(false);
+            }}
+            placeholder="Filter by title, journal, or method..."
+            aria-label="Filter publications"
+            className="paper-control h-[42px] min-w-0 flex-1 px-3.5 text-sm sm:w-64 sm:flex-initial"
+          />
 
           <select
             value={methodFilter}
@@ -96,7 +89,7 @@ export default function PublicationsList({ publications }: { publications: Publi
               setMethodFilter(e.target.value);
               setShowAll(false);
             }}
-            className="paper-control h-[42px] max-w-52 px-3 text-sm"
+            className="paper-control h-[42px] w-full px-3 text-sm sm:w-48"
           >
             <option value="all">All methods</option>
             {allMethods.map((method) => (

@@ -220,7 +220,7 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
           </div>
 
-          <aside className="grid gap-5 lg:col-span-4">
+          <aside className="grid gap-5 lg:sticky lg:top-20 lg:col-span-4">
             <div className="paper-panel p-6">
               <ShareButtons title={post.title} slug={slug} description={post.description} />
             </div>
@@ -253,14 +253,17 @@ export default async function BlogPostPage({ params }: Props) {
         {/* Post navigation */}
         <nav className="mt-5 grid gap-5 sm:grid-cols-2" aria-label="More articles">
           {prevPost && (
-            <Link href={`/blog/${prevPost.slug}`} className="paper-panel group block p-6">
+            <Link
+              href={`/blog/${prevPost.slug}`}
+              className={`paper-panel group block p-6 ${!nextPost ? "sm:col-span-2" : ""}`}
+            >
               <span className="flex items-center gap-1 text-sm font-medium text-muted-foreground">
                 <svg className="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>
                 Previous
               </span>
-              <span className="mt-2 font-serif text-xl leading-snug text-foreground underline-offset-4 group-hover:underline sm:line-clamp-2">
+              <span className="mt-2 block text-xl font-bold leading-snug text-foreground underline-offset-4 group-hover:underline">
                 {prevPost.title}
               </span>
             </Link>
@@ -268,7 +271,7 @@ export default async function BlogPostPage({ params }: Props) {
           {nextPost && (
             <Link
               href={`/blog/${nextPost.slug}`}
-              className={`paper-panel group block p-6 sm:text-right ${!prevPost ? "sm:col-start-2" : ""}`}
+              className={`paper-panel group block p-6 sm:text-right ${!prevPost ? "sm:col-span-2" : ""}`}
             >
               <span className="flex items-center gap-1 text-sm font-medium text-muted-foreground sm:justify-end">
                 Next
@@ -276,7 +279,7 @@ export default async function BlogPostPage({ params }: Props) {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
               </span>
-              <span className="mt-2 font-serif text-xl leading-snug text-foreground underline-offset-4 group-hover:underline sm:line-clamp-2">
+              <span className="mt-2 block text-xl font-bold leading-snug text-foreground underline-offset-4 group-hover:underline">
                 {nextPost.title}
               </span>
             </Link>

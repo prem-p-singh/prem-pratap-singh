@@ -188,39 +188,43 @@ export default function VisualGallery({ presentationItems }: VisualGalleryProps)
           </div>
         </div>
 
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {visibleItems.map((item) => (
-            <li key={item.id} className="paper-panel">
-              <figure className="flex h-full flex-col p-4">
-                {/* The image sits inset from the card edge so the focus ring is not clipped. */}
-                <button
-                  type="button"
-                  onClick={() => setSelected(item)}
-                  className="relative block aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-none border border-border bg-card"
-                >
-                  <span className="sr-only">Enlarge: </span>
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-contain p-2"
-                  />
-                </button>
-                <figcaption className="flex flex-1 flex-col items-start px-2 pb-2 pt-4">
-                  <p className={`${tagClass} ${categoryTags[item.category]}`}>{item.category}</p>
-                  <p className="mb-4 mt-3 text-base font-medium leading-snug text-foreground">{item.title}</p>
-                  <Link
-                    href={item.sourceHref}
-                    aria-label={`${item.sourceLabel}: ${item.title}`}
-                    className="mt-auto text-sm font-medium text-field underline underline-offset-4"
+        <ul className="mt-10 grid border-l border-t border-rule sm:grid-cols-2 lg:grid-cols-3">
+          {visibleItems.map((item) => {
+            const isPhoto = item.category === "Blog photos";
+            return (
+              <li key={item.id} className="border-b border-r border-rule bg-paper-2">
+                <figure className="flex h-full flex-col p-4">
+                  <button
+                    type="button"
+                    onClick={() => setSelected(item)}
+                    className={`relative block aspect-[4/3] w-full cursor-pointer overflow-hidden border border-rule ${
+                      isPhoto ? "bg-paper" : "bg-[var(--cream-paper)] p-2"
+                    }`}
                   >
-                    {item.sourceLabel}
-                  </Link>
-                </figcaption>
-              </figure>
-            </li>
-          ))}
+                    <span className="sr-only">Enlarge: </span>
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className={isPhoto ? "object-cover" : "object-contain p-2"}
+                    />
+                  </button>
+                  <figcaption className="flex flex-1 flex-col items-start px-1 pb-1 pt-4">
+                    <p className={`${tagClass} ${categoryTags[item.category]}`}>{item.category}</p>
+                    <p className="mb-4 mt-3 text-base font-medium leading-snug text-foreground">{item.title}</p>
+                    <Link
+                      href={item.sourceHref}
+                      aria-label={`${item.sourceLabel}: ${item.title}`}
+                      className="mt-auto text-sm font-medium text-field underline underline-offset-4"
+                    >
+                      {item.sourceLabel}
+                    </Link>
+                  </figcaption>
+                </figure>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
@@ -228,23 +232,28 @@ export default function VisualGallery({ presentationItems }: VisualGalleryProps)
         ref={dialogRef}
         aria-labelledby="gallery-dialog-title"
         onClose={() => setSelected(null)}
-        // A click that lands on the dialog element itself is a click on the backdrop.
         onClick={(event) => {
           if (event.target === event.currentTarget) closeDialog();
         }}
-        className="m-auto max-h-[92vh] w-[calc(100%-2rem)] max-w-5xl overflow-auto rounded-none border border-border bg-card p-0 text-foreground backdrop:bg-black/80"
+        className="m-auto max-h-[92vh] w-[calc(100%-2rem)] max-w-5xl overflow-auto border border-[var(--color-rule-strong)] bg-paper-2 p-0 text-foreground backdrop:bg-black/85"
       >
         {selected && (
           <>
-            <div className="relative min-h-[300px] sm:min-h-[520px]">
-              <Image
-                src={selected.src}
-                alt={selected.alt}
-                fill
-                priority
-                sizes="(max-width: 1024px) 95vw, 1024px"
-                className="object-contain p-3 sm:p-6"
-              />
+            <div className="p-4 sm:p-6">
+              <div
+                className={`relative min-h-[300px] border border-rule sm:min-h-[520px] ${
+                  selected.category === "Blog photos" ? "bg-paper" : "bg-[var(--cream-paper)]"
+                }`}
+              >
+                <Image
+                  src={selected.src}
+                  alt={selected.alt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 95vw, 1024px"
+                  className="object-contain p-3 sm:p-5"
+                />
+              </div>
             </div>
             <div className="flex flex-col gap-4 border-t border-border p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
               <div>

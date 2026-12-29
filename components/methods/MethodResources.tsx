@@ -6,6 +6,7 @@ const videos = [
     title: "Method overview",
     duration: "1:16",
     src: "/methods/causal-mediation/causal-mediation-overview.mp4",
+    poster: "/methods/causal-mediation/two_pathways.png",
     description:
       "A visual introduction to causal mediation. One response is separated into a direct path and an indirect path that travels through a mediator, using the vineyard heat-virus-gene question and the crop land-production comparison.",
   },
@@ -13,6 +14,7 @@ const videos = [
     title: "Splitting a trend",
     duration: "1:23",
     src: "/methods/causal-mediation/how-causal-mediation-splits-a-trend.mp4",
+    poster: "/methods/causal-mediation/proportion_mediated.png",
     description:
       "A step-by-step visual explanation of the signal split, the roles of the starting variable, mediator, and response, and why bootstrap uncertainty and causal caution are necessary when interpreting the result.",
   },
@@ -68,13 +70,14 @@ export function MethodVideos() {
             className="rounded-none border border-border bg-paper-2 p-3 sm:p-4"
           >
             <video
+              src={video.src}
+              poster={video.poster}
               controls
               playsInline
-              preload="none"
+              preload="metadata"
               aria-label={video.title}
               className="mx-auto aspect-[9/16] w-full max-w-72 rounded-none bg-black object-contain"
             >
-              <source src={video.src} type="video/mp4" />
               Your browser does not support embedded video.
             </video>
             <figcaption className="mt-3 flex items-center justify-between gap-3 px-1 text-sm">

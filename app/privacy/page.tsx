@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen pt-16">
-      <div className="mx-auto max-w-[90rem] px-4 pb-16 sm:px-6 lg:px-8 lg:pb-24">
+    <div className="min-h-screen pt-16">
+      <div className="shell pb-16 lg:pb-24">
         <header className="room-merlot room-bleed mb-10 pb-10 pt-10 sm:pt-12 lg:pt-14">
           <h1 className="mt-3 text-4xl leading-tight text-foreground sm:text-5xl lg:text-6xl">
             A small site with a small data footprint.
@@ -20,9 +20,7 @@ export default function PrivacyPage() {
           </p>
         </header>
 
-        {/* The typography plugin is not installed, so the prose-* modifiers did nothing.
-            .prose sets the serif and the measure; spacing and sizes are set here. */}
-        <div className="paper-panel max-w-4xl p-6 sm:p-10">
+        <div className="paper-panel mx-auto max-w-4xl p-6 sm:p-10">
           <div className="prose max-w-[70ch] text-base text-foreground [&_a]:text-field [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:leading-snug [&_h2:first-child]:mt-0 [&_p]:mt-3">
             <h2>Newsletter</h2>
             <p>
@@ -66,6 +64,6 @@ export default function PrivacyPage() {
           </p>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

@@ -62,8 +62,35 @@ export default function PathogenTable() {
         </div>
       </div>
 
-      {/* Table */}
-      <div className="overflow-x-auto rounded-none border border-border">
+      {/* Mobile list (zero horizontal clipping at 390px) */}
+      <div className="divide-y divide-border border border-border sm:hidden">
+        {rows.map((r) => (
+          <div key={r.pathogen} className="flex items-start justify-between gap-3 px-3.5 py-3">
+            <div className="min-w-0">
+              <span className="block font-medium italic text-foreground">{r.pathogen}</span>
+              <span className="mt-0.5 block text-xs text-muted-foreground">{r.disease}</span>
+              <span
+                className={`mt-1.5 inline-block px-2 py-0.5 text-xs font-medium ${
+                  GROUP_STYLE[r.group] ?? "bg-paper-2 text-muted-foreground"
+                }`}
+              >
+                {r.group}
+              </span>
+            </div>
+            <div className="shrink-0 text-right tabular-nums">
+              <div className="text-sm font-semibold text-foreground">
+                {r.assemblies.toLocaleString()}
+              </div>
+              <div className="text-xs text-muted-foreground">
+                {r.assemblies > 0 ? `${r.pctWell.toFixed(0)}% good` : "none"}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Desktop table */}
+      <div className="hidden overflow-x-auto rounded-none border border-border sm:block">
         <table className="w-full border-collapse text-sm leading-normal">
           <thead>
             <tr className="border-b border-border text-left">
@@ -72,11 +99,11 @@ export default function PathogenTable() {
                 ["assemblies", "Genomes"],
                 ["pctWell", "Good quality"],
               ] as [SortKey, string][]).map(([key, label]) => (
-                <th
-                  key={key}
-                  className="px-4 py-3"
-                  aria-sort={sort === key ? (key === "pathogen" ? "ascending" : "descending") : "none"}
-                >
+                  <th
+                    key={key}
+                    className="px-2.5 py-3 whitespace-nowrap sm:px-4"
+                    aria-sort={sort === key ? (key === "pathogen" ? "ascending" : "descending") : "none"}
+                  >
                   <button
                     type="button"
                     onClick={() => setSort(key)}
@@ -98,31 +125,31 @@ export default function PathogenTable() {
           <tbody className="divide-y divide-border">
             {rows.map((r) => (
               <tr key={r.pathogen}>
-                <td className="px-4 py-3">
+                <td className="px-2.5 py-3 sm:px-4">
                   <span className="font-medium italic text-foreground">{r.pathogen}</span>
                   <span className="mt-0.5 block text-xs text-muted-foreground">
                     {r.disease}
                   </span>
                   <span
-                    className={`mt-1.5 inline-block rounded-none px-2.5 py-0.5 text-xs font-medium ${
+                    className={`mt-1.5 inline-block rounded-none px-2 py-0.5 text-xs font-medium ${
                       GROUP_STYLE[r.group] ?? "bg-paper-2 text-muted-foreground"
                     }`}
                   >
                     {r.group}
                   </span>
                 </td>
-                <td className="px-4 py-3 align-top font-medium tabular-nums text-foreground">
+                <td className="whitespace-nowrap px-2.5 py-3 align-top font-medium tabular-nums text-foreground sm:px-4">
                   {r.assemblies.toLocaleString()}
                   {r.assemblies === 0 && (
                     <span className="block text-xs font-normal text-danger">none</span>
                   )}
                 </td>
-                <td className="px-4 py-3 align-top">
+                <td className="whitespace-nowrap px-2.5 py-3 align-top sm:px-4">
                   {r.assemblies > 0 ? (
                     <>
                       <span className="tabular-nums text-foreground">{r.pctWell.toFixed(0)}%</span>
                       <span className="block text-xs tabular-nums text-muted-foreground">
-                        {r.wellAssembled.toLocaleString()} of {r.assemblies.toLocaleString()}
+                        {r.wellAssembled.toLocaleString()} / {r.assemblies.toLocaleString()}
                       </span>
                     </>
                   ) : (

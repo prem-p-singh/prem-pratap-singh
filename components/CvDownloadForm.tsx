@@ -22,8 +22,8 @@ export default function CvDownloadForm() {
       sitekey: turnstileSiteKey,
       action: "cv_download",
       appearance: "interaction-only",
-      size: "flexible",
-      theme: "auto",
+      size: "normal",
+      theme: "dark",
       callback: setToken,
       "error-callback": () => {
         setToken("");
@@ -137,20 +137,17 @@ export default function CvDownloadForm() {
         <input id="cv-website" type="text" name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div ref={containerRef} className="mt-5 w-full overflow-hidden empty:hidden" />
+      <div ref={containerRef} className="mt-5 max-w-[304px] overflow-hidden empty:hidden" />
 
       <button
         type="submit"
-        disabled={submitting || !token}
+        disabled={submitting}
         className="btn-primary mt-6 disabled:cursor-wait disabled:opacity-60"
       >
-        {submitting
-          ? "Downloading…"
-          : !turnstileSiteKey
-            ? "Unavailable"
-            : token
-              ? "Download CV"
-              : "Checking…"}
+        <span>
+          {submitting ? "Downloading..." : "Download CV"}
+        </span>
+        <span aria-hidden="true">→</span>
       </button>
 
       <p
@@ -159,7 +156,10 @@ export default function CvDownloadForm() {
         aria-live="polite"
         className={`mt-4 min-h-6 text-sm ${formState === "error" ? "text-danger" : "text-foreground"}`}
       >
-        {message || (turnstileSiteKey ? "" : "The CV download is temporarily unavailable.")}
+        {message ||
+          (turnstileSiteKey
+            ? ""
+            : "CV download requires production verification on prempsingh.com.")}
       </p>
 
       <p className="mt-2 text-sm text-muted-foreground">
