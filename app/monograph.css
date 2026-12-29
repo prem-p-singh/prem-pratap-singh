@@ -335,8 +335,15 @@ button.card-hover:hover,
 .figure {
   color: var(--color-ink);
   font-family: var(--font-display);
-  font-variant-numeric: lining-nums tabular-nums;
+  font-variant-numeric: lining-nums proportional-nums;
   line-height: 1;
+}
+
+/* Schibsted Grotesk's OpenType tnum feature widens commas, colons, and periods into
+   monospace boxes (e.g. "4 , 515" or "Sep 10 , 2026"). Keep proportional punctuation
+   on body/display text; use font-mono where fixed-width columns are desired. */
+.tabular-nums {
+  font-variant-numeric: lining-nums proportional-nums;
 }
 
 /* ==========================================================================

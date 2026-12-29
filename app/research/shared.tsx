@@ -169,7 +169,7 @@ export function PartHeader({ part, after }: { part: Part; after: ReactNode }) {
           {part.stats.map((st, i) => (
             <div key={st.label} className="flex flex-col-reverse justify-end gap-3 border-t border-rule py-6 first:border-t-0 sm:border-t-0 lg:px-6 lg:first:pl-0">
               <dt className="text-sm font-medium leading-snug text-muted">{st.label}</dt>
-              <dd className="figure text-[clamp(2.5rem,4.5vw,4rem)]" style={i === 0 ? accent : undefined}>{st.value}</dd>
+              <dd className="figure whitespace-nowrap text-[clamp(2.25rem,3.4vw,3.5rem)] font-bold tracking-[-0.03em]" style={i === 0 ? accent : undefined}>{st.value}</dd>
             </div>
           ))}
         </dl>

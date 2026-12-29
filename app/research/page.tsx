@@ -227,7 +227,7 @@ const phd: Part = {
     ),
     stats: [
       { value: "3", label: "plant oils combined" },
-      { value: "1 : 4 : 1", label: "best ratio, found by model" },
+      { value: "1:4:1", label: "best ratio, found by model" },
       { value: "4,515", label: "mould genes changed" },
       { value: "33%", label: "less oil needed to block aflatoxin once coated" },
     ],
